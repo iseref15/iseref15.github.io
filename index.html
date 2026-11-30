@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#172b25"><meta name="description" content="Şeref İşbilir’in kişisel portföyü. Vloglar, kısa videolar ve etkileşimli okul projeleri."><title>Şeref İşbilir — Saha / Stüdyo</title><link rel="stylesheet" href="assets/splide-core.min.css"><link rel="stylesheet" href="style.css"><script src="assets/gsap.min.js" defer></script><script src="assets/splide.min.js" defer></script><script src="project-data.js" defer></script><script src="app.js" defer></script></head>
+<body><a class="skip" href="#main">İçeriğe geç</a>
+<section class="hero" id="baslangic">
+<img class="hero-photo" src="assets/indoor-court.jpg" alt="Loş ışıklı, boş bir kapalı basketbol sahası" fetchpriority="high"><div class="hero-shade"></div>
+<header class="header"><a class="wordmark" href="#baslangic" aria-label="Şeref İşbilir ana sayfa"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14"/><path d="M2 16h28M16 2v28M6 6c15 4 15 16 20 20M26 6C11 10 11 22 6 26"/></svg><span>Şeref İşbilir</span></a>
+<nav aria-label="Ana menü" class="nav"><div class="drop-wrap"><button class="nav-button" id="work-menu" aria-expanded="false" aria-controls="work-dropdown">Çalışmalar <span class="chevron">⌄</span></button><div class="dropdown" id="work-dropdown" hidden>
+  <a href="#vloglar"><strong>Vloglar ↗</strong><small>YouTube videoları.</small></a>
+  <a href="#kisa-videolar"><strong>Kısa videolar ↗</strong><small>Instagram ve TikTok.</small></a>
+  <a href="#okul-projeleri"><strong>Okul projeleri ↗</strong><small>Oyunlar ve etkileşimli prototipler.</small></a>
+</div></div><a href="#hakkimda">Hakkımda</a></nav><a href="#iletisim" class="pill nav-contact">İletişim <span>↗</span></a><button id="mobile-toggle" class="mobile-toggle" aria-label="Menüyü aç" aria-expanded="false" aria-controls="mobile-nav">☰</button></header>
+<nav id="mobile-nav" aria-label="Mobil menü" hidden><a href="#vloglar">Vloglar ↗</a><a href="#kisa-videolar">Kısa videolar ↗</a><a href="#okul-projeleri">Okul projeleri ↗</a><a href="#hakkimda">Hakkımda ↗</a><a href="#iletisim">İletişim ↗</a></nav>
+<div class="hero-content">
+  <p class="eyebrow hero-intro"><span class="dot"></span> KİŞİSEL PORTFÖY</p>
+  <h1>Şeref İşbilir</h1>
+  <p class="hero-description">Vloglar ve kısa videolar üretiyorum.<br class="desktop-break"> Okulda oyunlar ve etkileşimli deneyimler tasarlıyorum.</p>
+  <div class="hero-route" id="hero-route" hidden>
+    <div class="hero-route-choices" role="group" aria-labelledby="hero-route-label">
+      <p id="hero-route-label">Nereden başlayalım?</p>
+      <button type="button" data-route="video" aria-pressed="false">Videolardan</button>
+      <button type="button" data-route="school" aria-pressed="false">Okul işlerinden</button>
+    </div>
+    <p class="hero-route-answer" id="hero-route-answer" role="status"></p>
+  </div>
+  <a href="#one-cikanlar" class="pill hero-cta" id="hero-route-link">Çalışmaları gör <span aria-hidden="true">↗</span></a>
+</div>
+<nav class="hero-shortcuts" aria-label="Çalışmalara kısayollar">
+  <a href="#vloglar">Vloglar <span aria-hidden="true">↓</span></a>
+  <a href="#kisa-videolar">Kısa videolar <span aria-hidden="true">↓</span></a>
+  <a href="#okul-projeleri">Okul projeleri <span aria-hidden="true">↓</span></a>
+</nav>
+</section>
+<main id="main" tabindex="-1">
+<div id="one-cikanlar"></div>
+<section class="featured section splide" id="featured-gallery" aria-labelledby="featured-title" hidden>
+  <div class="featured-header">
+    <h2 id="featured-title">Öne çıkan çalışmalar</h2>
+    <div class="splide__arrows slide-controls">
+      <button type="button" class="splide__arrow splide__arrow--prev" aria-label="Önceki iş">←</button>
+      <button type="button" class="splide__arrow splide__arrow--next" aria-label="Sonraki iş">→</button>
+    </div>
+  </div>
+  <p class="featured-recommendation" id="featured-recommendation" hidden></p>
+  <div class="splide__track" tabindex="0">
+    <ul class="splide__list"></ul>
+  </div>
+  <a class="featured-all" href="#projeler">Tüm çalışmalar ↗</a>
+</section>
+<div class="section projects" id="projeler">
+<section class="work-group" id="vloglar" aria-labelledby="vlog-title">
+  <div class="work-group-header">
+    <h2 id="vlog-title">Vloglar</h2>
+    <div class="slide-controls" data-rail-controls="vlog-grid" role="group" aria-label="YouTube vlogları sırasını kaydır">
+      <button type="button" data-slide="-1" aria-controls="vlog-grid" aria-label="YouTube vlogları, sola kaydır" disabled>←</button>
+      <button type="button" data-slide="1" aria-controls="vlog-grid" aria-label="YouTube vlogları, sağa kaydır" disabled>→</button>
+    </div>
+  </div>
+  <div class="video-grid video-grid-vlogs work-rail" id="vlog-grid" tabindex="0" role="group" aria-labelledby="vlog-title"></div>
+</section>
+<section class="work-group" id="kisa-videolar" aria-labelledby="short-video-title">
+  <div class="work-group-header">
+    <h2 id="short-video-title">Kısa videolar</h2>
+    <div class="slide-controls" data-rail-controls="short-grid" role="group" aria-label="Kısa videolar sırasını kaydır">
+      <button type="button" data-slide="-1" aria-controls="short-grid" aria-label="Kısa videolar, sola kaydır" disabled>←</button>
+      <button type="button" data-slide="1" aria-controls="short-grid" aria-label="Kısa videolar, sağa kaydır" disabled>→</button>
+    </div>
+  </div>
+  <div class="video-grid video-grid-shorts work-rail" id="short-grid" tabindex="0" role="group" aria-labelledby="short-video-title"></div>
+</section>
+<section class="work-group" id="okul-projeleri" aria-labelledby="school-title">
+  <div class="work-group-header">
+    <h2 id="school-title">Okul projeleri</h2>
+    <div class="slide-controls" data-rail-controls="project-grid" role="group" aria-label="Okul projeleri sırasını kaydır">
+      <button type="button" data-slide="-1" aria-controls="project-grid" aria-label="Okul projeleri, sola kaydır" disabled>←</button>
+      <button type="button" data-slide="1" aria-controls="project-grid" aria-label="Okul projeleri, sağa kaydır" disabled>→</button>
+    </div>
+  </div>
+  <div class="project-grid work-rail" id="project-grid" tabindex="0" role="group" aria-labelledby="school-title"></div>
+</section>
+<noscript><p>Proje arşivini görüntülemek için JavaScript’i etkinleştir.</p></noscript>
+</div>
+<section class="about section" id="hakkimda">
+  <h2>Hakkımda</h2>
+  <div class="about-content">
+    <p>YouTube’da öğrencilik hayatım ve günlük yaşam üzerine vloglar paylaşıyorum. Instagram ve TikTok’ta ağırlıklı olarak basketbol ve spor içerikleri üretiyorum.</p>
+    <p>Okul projelerimde kullanıcı deneyimi, oyun tasarımı ve etkileşimli prototipler üzerine çalışıyorum.</p>
+  </div>
+</section>
+<section class="contact section" id="iletisim"><div class="contact-row"><h2>İletişim</h2></div><div id="contact-details">
+<p>İş birliği ve proje önerileri için e-posta veya Instagram’dan ulaşabilirsin.</p>
+<a class="contact-email" href="mailto:isbilirseref5@gmail.com">isbilirseref5@gmail.com</a>
+<ul class="social-links" aria-label="Profil bağlantıları">
+  <li><a href="https://www.instagram.com/iseref15/" data-profile="Instagram" aria-haspopup="dialog"><img src="assets/profiller/instagram.jpg" width="40" height="40" alt="" loading="lazy">Instagram <span>@iseref15</span></a></li>
+  <li><a href="https://www.tiktok.com/@iseref15" data-profile="TikTok" aria-haspopup="dialog"><img src="assets/profiller/tiktok.jpg" width="40" height="40" alt="" loading="lazy">TikTok <span>@iseref15</span></a></li>
+  <li><a href="https://www.youtube.com/@iseref" data-profile="YouTube" aria-haspopup="dialog"><img src="assets/profiller/youtube.jpg" width="40" height="40" alt="" loading="lazy">YouTube <span>@iseref</span></a></li>
+  <li><a href="https://github.com/iseref15" data-profile="GitHub" aria-haspopup="dialog"><img src="assets/profiller/github.jpg" width="40" height="40" alt="" loading="lazy">GitHub <span>@iseref15</span></a></li>
+</ul></div></section>
+</main>
+<footer><a class="footer-brand" href="#baslangic">saha / stüdyo</a><span>© 2026 · Şeref İşbilir</span><a href="proje-notu.html">Proje notu & süreç ↗</a><a href="#baslangic">Yukarı dön ↑</a></footer>
+<dialog id="project-dialog" aria-labelledby="dialog-title"><div class="dialog-inner"><button class="dialog-close" aria-label="Proje detayını kapat">Kapat ×</button><p class="eyebrow" id="dialog-category"></p><h2 id="dialog-title"></h2><p id="dialog-description"></p><div class="dialog-detail" id="dialog-detail"><h3>Deneyim hakkında</h3><p id="dialog-process"></p></div><div class="dialog-actions"><a id="dialog-work" class="pill dark-pill" target="_blank" rel="noopener"></a><a id="dialog-source" class="pill source-pill" target="_blank" rel="noopener" hidden>GitHub’da kaynak kodu ↗</a></div></div></dialog>
+<dialog class="preview-dialog" id="preview-dialog" aria-labelledby="profile-title">
+  <div class="preview-shell">
+    <div class="preview-actions">
+      <button type="button" id="preview-back" hidden>← Profile dön</button>
+      <button type="button" class="dialog-close" aria-label="Önizlemeyi kapat" autofocus>Kapat ×</button>
+    </div>
+    <section id="profile-preview" hidden>
+      <div class="profile-header">
+        <img id="profile-avatar" width="72" height="72" alt="">
+        <div>
+          <p class="eyebrow" id="profile-platform"></p>
+          <h2 id="profile-title">Şeref İşbilir</h2>
+          <p id="profile-handle"></p>
+        </div>
+      </div>
+      <div class="profile-items" id="profile-items"></div>
+      <a class="profile-outbound" id="profile-link"></a>
+    </section>
+    <section id="video-preview" hidden>
+      <p class="eyebrow" id="video-preview-platform"></p>
+      <h2 id="video-preview-title"></h2>
+      <div id="short-player"></div>
+      <p id="player-status" role="status" hidden>Oynatıcı yüklenemedi.</p>
+      <a id="video-preview-link" class="profile-outbound"></a>
+    </section>
+  </div>
+</dialog>
+</body></html>

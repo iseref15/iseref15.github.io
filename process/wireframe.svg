@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="760" viewBox="0 0 1040 760" role="img" aria-labelledby="title description">
+  <title id="title">Saha / Stüdyo güncel yerleşim şeması</title>
+  <desc id="description">Sol tarafta masaüstü, sağ tarafta mobil yerleşim. Açılış kısayollarını yatay kart sıraları, Hakkımda ve İletişim izler.</desc>
+  <style>
+    text { fill: #24372e; font-family: Arial, sans-serif; font-size: 13px; }
+    .title { font-family: Georgia, serif; font-size: 34px; }
+    .device { font-size: 17px; font-weight: 700; }
+    .label { font-weight: 700; }
+    .muted { fill: #496057; }
+    .light { fill: #fbf9ef; }
+    .page { fill: #fffdf7; stroke: #acb6ac; }
+    .lane { fill: #edf0e7; stroke: #cbd2c7; }
+    .tile { fill: #d9e0d5; stroke: #b7c3b7; }
+    .line { fill: #bcc7bb; }
+  </style>
+  <rect width="1040" height="760" rx="20" fill="#f2f0e8"/>
+  <text class="title" x="46" y="59">Saha / Stüdyo</text>
+  <text class="muted" x="47" y="87">Güncel yerleşim şeması</text>
+  <text class="device" x="46" y="130">Masaüstü</text>
+  <text class="device" x="719" y="130">Mobil</text>
+
+  <g aria-label="Masaüstü yerleşimi">
+    <rect class="page" x="46" y="146" width="620" height="554" rx="13"/>
+    <text class="label" x="66" y="172">Şeref İşbilir</text>
+    <text class="muted" x="359" y="172">Çalışmalar · Hakkımda · İletişim</text>
+
+    <rect x="61" y="187" width="590" height="127" rx="8" fill="#263b31"/>
+    <text class="light" x="80" y="220" opacity=".75">Saha görseli</text>
+    <text class="light label" x="628" y="220" text-anchor="end" style="font-size:22px">Şeref İşbilir</text>
+    <text class="light" x="628" y="242" text-anchor="end">Kısa tanıtım</text>
+    <text class="light" x="628" y="263" text-anchor="end">Videolardan · Okul işlerinden</text>
+    <text class="light" x="628" y="284" text-anchor="end">Önerilen çalışmayı gör ↗</text>
+    <text class="light" x="80" y="294">Vloglar · Kısa videolar · Okul projeleri</text>
+
+    <rect class="lane" x="61" y="326" width="590" height="62" rx="7"/>
+    <text class="label" x="76" y="349">Öne çıkan çalışmalar</text>
+    <text class="muted" x="76" y="369">Splide galerisi</text>
+    <rect class="tile" x="310" y="338" width="118" height="37" rx="4"/>
+    <rect class="tile" x="436" y="338" width="118" height="37" rx="4"/>
+    <text class="muted" x="583" y="361">←  →</text>
+
+    <rect class="lane" x="61" y="398" width="590" height="59" rx="7"/>
+    <text class="label" x="76" y="432">Vloglar</text>
+    <rect class="tile" x="310" y="410" width="95" height="35" rx="4"/>
+    <rect class="tile" x="414" y="410" width="95" height="35" rx="4"/>
+    <rect class="tile" x="518" y="410" width="45" height="35" rx="4"/>
+    <text class="muted" x="583" y="432">←  →</text>
+
+    <rect class="lane" x="61" y="467" width="590" height="62" rx="7"/>
+    <text class="label" x="76" y="494">Kısa videolar</text>
+    <text class="muted" x="76" y="514">Kartı aç → oynatıcı</text>
+    <rect class="tile" x="310" y="479" width="28" height="39" rx="4"/>
+    <rect class="tile" x="347" y="479" width="28" height="39" rx="4"/>
+    <rect class="tile" x="384" y="479" width="28" height="39" rx="4"/>
+    <rect class="tile" x="421" y="479" width="28" height="39" rx="4"/>
+    <text class="muted" x="583" y="501">←  →</text>
+
+    <rect class="lane" x="61" y="539" width="590" height="62" rx="7"/>
+    <text class="label" x="76" y="566">Okul projeleri</text>
+    <text class="muted" x="76" y="586">Kartı aç → proje ayrıntısı</text>
+    <rect class="tile" x="310" y="551" width="102" height="37" rx="4"/>
+    <rect class="tile" x="420" y="551" width="102" height="37" rx="4"/>
+    <text class="muted" x="583" y="574">←  →</text>
+
+    <rect class="lane" x="61" y="611" width="590" height="22" rx="6"/>
+    <text class="label" x="76" y="627">Hakkımda</text>
+    <rect class="line" x="310" y="621" width="233" height="4" rx="2"/>
+    <rect class="lane" x="61" y="640" width="590" height="22" rx="6"/>
+    <text class="label" x="76" y="656">İletişim</text>
+    <text class="muted" x="310" y="656">E-posta · Profil önizlemeleri</text>
+    <text class="muted" x="70" y="679">Telif · Proje notu ve süreç · Yukarı dön</text>
+  </g>
+
+  <g aria-label="Mobil yerleşim">
+    <rect class="page" x="719" y="146" width="275" height="554" rx="13"/>
+    <text class="label" x="737" y="171">Şeref İşbilir</text>
+    <text class="muted" x="938" y="171">Menü</text>
+
+    <rect x="734" y="187" width="245" height="127" rx="8" fill="#263b31"/>
+    <text class="light label" x="856.5" y="222" text-anchor="middle" style="font-size:19px">Şeref İşbilir</text>
+    <text class="light" x="856.5" y="244" text-anchor="middle">Kısa tanıtım</text>
+    <text class="light" x="856.5" y="264" text-anchor="middle">Videolardan · Okul işlerinden</text>
+    <text class="light" x="856.5" y="287" text-anchor="middle" style="font-size:11px">Vloglar · Kısa videolar · Okul projeleri</text>
+
+    <rect class="lane" x="734" y="326" width="245" height="61" rx="7"/>
+    <text class="label" x="746" y="348">Öne çıkan çalışmalar</text>
+    <rect class="tile" x="746" y="356" width="110" height="21" rx="4"/>
+    <rect class="tile" x="862" y="356" width="35" height="21" rx="4"/>
+    <text class="muted" x="931" y="370">← →</text>
+
+    <rect class="lane" x="734" y="396" width="245" height="59" rx="7"/>
+    <text class="label" x="746" y="417">Vloglar</text>
+    <rect class="tile" x="746" y="426" width="110" height="20" rx="4"/>
+    <rect class="tile" x="862" y="426" width="35" height="20" rx="4"/>
+    <text class="muted" x="931" y="439">← →</text>
+
+    <rect class="lane" x="734" y="464" width="245" height="73" rx="7"/>
+    <text class="label" x="746" y="486">Kısa videolar</text>
+    <rect class="tile" x="746" y="493" width="26" height="33" rx="4"/>
+    <rect class="tile" x="779" y="493" width="26" height="33" rx="4"/>
+    <rect class="tile" x="812" y="493" width="26" height="33" rx="4"/>
+    <text class="muted" x="931" y="514">← →</text>
+
+    <rect class="lane" x="734" y="546" width="245" height="57" rx="7"/>
+    <text class="label" x="746" y="567">Okul projeleri</text>
+    <rect class="tile" x="746" y="575" width="102" height="19" rx="4"/>
+    <rect class="tile" x="855" y="575" width="35" height="19" rx="4"/>
+    <text class="muted" x="931" y="590">← →</text>
+
+    <rect class="lane" x="734" y="611" width="245" height="23" rx="6"/>
+    <text class="label" x="746" y="627">Hakkımda</text>
+    <rect class="lane" x="734" y="641" width="245" height="24" rx="6"/>
+    <text class="label" x="746" y="657">İletişim ve profiller</text>
+    <text class="muted" x="746" y="685">Telif · Proje notu · Yukarı dön</text>
+  </g>
+  <text class="muted" x="46" y="732">Kartlar yana kaydırılır. Kısa videolar, proje ayrıntıları ve profiller sayfa içinde açılır.</text>
+</svg>
