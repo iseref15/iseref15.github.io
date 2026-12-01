@@ -7,8 +7,8 @@
   inset-inline-start: 4.7%;
   bottom: clamp(111px, 23vh, 230px);
   display: grid;
-  grid-template: "title" "court" "button" "status" / minmax(0, 1fr);
-  gap: 9px;
+  grid-template: "title" "court" "meter" "help" "button" "status" / minmax(0, 1fr);
+  gap: 7px;
   width: clamp(164px, 17vw, 236px);
   padding: 14px;
   border: 1px solid var(--court-line);
@@ -133,11 +133,55 @@
   border-top: 1px solid #71452e;
 }
 
+.basketball-meter {
+  grid-area: meter;
+  position: relative;
+  height: 13px;
+  margin-inline: 2px;
+  border: 1px solid #a7b5a9;
+  border-radius: 4px;
+  background: #283b32;
+}
+
+.basketball-meter-zone {
+  position: absolute;
+  inset-block: 0;
+  left: var(--shot-zone-start, 58%);
+  right: calc(100% - var(--shot-zone-end, 76%));
+  border-inline: 2px solid #daefd5;
+  background: repeating-linear-gradient(135deg, #82b77f 0 3px, #508552 3px 5px);
+}
+
+.basketball-meter-marker {
+  position: absolute;
+  inset-block: -3px;
+  left: var(--shot-power, 0%);
+  width: 4px;
+  border-radius: 2px;
+  background: #ffe1b8;
+  box-shadow: 0 0 0 1px #26372d;
+  transform: translateX(-50%);
+}
+
+.basketball-meter[data-on-target]:not([data-on-target="false"]) .basketball-meter-marker {
+  background: #fff;
+}
+
+.basketball-help {
+  grid-area: help;
+  color: #e0e7dd;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
 .basketball-button {
   grid-area: button;
   min-height: 38px;
   padding: 6px 10px;
-  touch-action: manipulation;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
   border-radius: 7px;
   background: var(--shot-accent);
   color: #223229;
@@ -147,6 +191,11 @@
 
 .basketball-button:hover {
   background: #f2d3b5;
+}
+
+.basketball-shot[data-charging]:not([data-charging="false"]) .basketball-button {
+  background: #f2d3b5;
+  box-shadow: inset 0 0 0 2px #9a5831;
 }
 
 .basketball-button[aria-disabled="true"] {
@@ -179,6 +228,10 @@
   animation: basketball-missed var(--basketball-flight, 680ms) linear both;
 }
 
+.basketball-shot[data-shot="long"] .basketball-ball {
+  animation: basketball-long var(--basketball-flight, 680ms) linear both;
+}
+
 @keyframes basketball-made {
   0% { left: 21%; top: 70%; }
   22% { left: 39%; top: 28%; }
@@ -195,6 +248,15 @@
   69% { left: 64%; top: 42%; }
   79% { left: 58%; top: 34%; opacity: 1; }
   100% { left: 50%; top: 93%; opacity: 0; transform: translate(-50%, -50%) rotate(140deg); }
+}
+
+@keyframes basketball-long {
+  0% { left: 21%; top: 70%; }
+  23% { left: 38%; top: 27%; }
+  44% { left: 58%; top: 14%; }
+  64% { left: 77%; top: 23%; }
+  84% { left: 96%; top: 53%; opacity: 1; }
+  100% { left: 109%; top: 86%; opacity: 0; transform: translate(-50%, -50%) rotate(210deg); }
 }
 
 @media (max-width: 700px) {
@@ -215,9 +277,14 @@
   .basketball-shot {
     position: relative;
     inset: auto;
-    grid-template: "court title" "court button" "court status" / 84px minmax(0, 1fr);
-    gap: 4px 10px;
-    width: min(260px, 90%);
+    grid-template:
+      "court title"
+      "court meter"
+      "court help"
+      "court button"
+      "court status" / clamp(68px, 21vw, 84px) minmax(0, 1fr);
+    gap: 5px 10px;
+    width: min(280px, 90%);
     margin-inline: auto;
     padding: 9px;
   }

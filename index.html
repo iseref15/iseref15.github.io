@@ -9,12 +9,12 @@
   <script src="assets/preferences.js"></script>
   <link rel="stylesheet" href="assets/splide-core.min.css">
   <link rel="stylesheet" href="assets/style.css">
-  <link rel="stylesheet" href="assets/basketball.css">
+  <link rel="stylesheet" href="assets/basketball.css?v=2">
   <script src="assets/gsap.min.js" defer></script>
   <script src="assets/splide.min.js" defer></script>
   <script src="assets/project-data.js" defer></script>
   <script src="assets/app.js" defer></script>
-  <script src="assets/basketball.js" defer></script>
+  <script src="assets/basketball.js?v=2" defer></script>
 </head>
 <body><a class="skip" href="#main" data-en="Skip to content">İçeriğe geç</a>
 <section class="hero" id="baslangic">
@@ -71,7 +71,12 @@
     <div class="basketball-hoop"></div>
     <div class="basketball-ball"></div>
   </div>
-  <button type="button" class="basketball-button" id="basketball-button" data-en="Take a shot">Şut at</button>
+  <div class="basketball-meter" id="basketball-meter" role="meter" aria-label="Şut gücü" data-en-aria-label="Shot power" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <span class="basketball-meter-zone" aria-hidden="true"></span>
+    <span class="basketball-meter-marker" aria-hidden="true"></span>
+  </div>
+  <p class="basketball-help" id="basketball-help" data-en="Release in the marked zone.">İşaretli alanda bırak.</p>
+  <button type="button" class="basketball-button" id="basketball-button" aria-describedby="basketball-help" data-en="Hold to shoot">Şut için basılı tut</button>
   <p class="basketball-status" role="status" aria-atomic="true">
     <span id="basketball-message"></span> <span class="basketball-score" id="basketball-score"></span>
   </p>
