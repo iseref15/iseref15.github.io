@@ -403,6 +403,39 @@ function labelProfileLink(platform) {
   $('#profile-link').textContent = translatePortfolioText(platform + ' profilini aç', 'Open ' + platform + ' profile') + ' ↗';
 }
 
+const contactEmail = $('#contact-email');
+const contactCopyButton = $('#contact-copy');
+const contactStatus = $('#contact-status');
+let contactFeedback;
+
+function renderContactFeedback() {
+  if (contactFeedback) contactStatus.textContent = translatePortfolioText(...contactFeedback);
+}
+
+async function copyContactEmail() {
+  try {
+    await navigator.clipboard.writeText(contactEmail.textContent.trim());
+    contactFeedback = ['E-posta adresi kopyalandı.', 'Email address copied.'];
+  } catch {
+    const selection = window.getSelection();
+    if (selection) {
+      const range = document.createRange();
+      range.selectNodeContents(contactEmail);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      contactFeedback = ['Adres seçildi. Kopyala komutunu kullanabilirsin.', 'Address selected. Use your device’s copy command.'];
+    } else {
+      contactFeedback = ['Adresi elle seçip kopyalayabilirsin.', 'Select the address to copy it manually.'];
+    }
+  }
+  renderContactFeedback();
+}
+
+if (contactEmail && contactCopyButton && contactStatus) {
+  contactCopyButton.hidden = false;
+  contactCopyButton.addEventListener('click', copyContactEmail);
+}
+
 for (const link of $$('[data-profile]')) {
   link.addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -415,7 +448,7 @@ for (const link of $$('[data-profile]')) {
           project.type.startsWith(platform)).slice(0, 3).map(createVideoCard);
     $('#profile-avatar').src = $('img', link).src;
     $('#profile-platform').textContent = platform;
-    $('#profile-handle').textContent = $('span', link).textContent;
+    $('#profile-handle').textContent = ($('.social-handle', link) ?? $('span', link)).textContent;
     const profileItems = $('#profile-items');
     profileItems.classList.toggle('profile-sources', isGitHub);
     profileItems.replaceChildren(...items);
@@ -506,6 +539,7 @@ renderIntroduction();
 document.addEventListener('portfolio:languagechange', () => {
   labelMobileToggle();
   renderIntroduction();
+  renderContactFeedback();
   $$('[data-video-card]').forEach(card => updateVideoCard(card, projects[Number(card.dataset.videoCard)]));
   $$('[data-project]').forEach(button => updateProjectCard(button, projects[Number(button.dataset.project)]));
   $$('[data-profile-source]').forEach(link => {

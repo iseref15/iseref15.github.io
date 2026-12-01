@@ -8,12 +8,12 @@
   <title>Şeref İşbilir — Saha / Stüdyo</title>
   <script src="assets/preferences.js"></script>
   <link rel="stylesheet" href="assets/splide-core.min.css">
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/style.css?v=contact-1">
   <link rel="stylesheet" href="assets/basketball.css?v=2">
   <script src="assets/gsap.min.js" defer></script>
   <script src="assets/splide.min.js" defer></script>
   <script src="assets/project-data.js" defer></script>
-  <script src="assets/app.js" defer></script>
+  <script src="assets/app.js?v=contact-1" defer></script>
   <script src="assets/basketball.js?v=2" defer></script>
 </head>
 <body><a class="skip" href="#main" data-en="Skip to content">İçeriğe geç</a>
@@ -143,15 +143,52 @@
     <p data-en="My school projects focus on user experience, game design, and interactive prototypes.">Okul projelerimde kullanıcı deneyimi, oyun tasarımı ve etkileşimli prototipler üzerine çalışıyorum.</p>
   </div>
 </section>
-<section class="contact section" id="iletisim"><div class="contact-row"><h2 data-en="Contact">İletişim</h2></div><div id="contact-details">
-<p data-en="For collaborations or project ideas, reach me by email or on Instagram.">İş birliği ve proje önerileri için e-posta veya Instagram’dan ulaşabilirsin.</p>
-<a class="contact-email" href="mailto:isbilirseref5@gmail.com">isbilirseref5@gmail.com</a>
-<ul class="social-links" aria-label="Profil bağlantıları" data-en-aria-label="Profile links">
-  <li><a href="https://www.instagram.com/iseref15/" data-profile="Instagram" aria-haspopup="dialog"><img src="assets/profiller/instagram.jpg" width="40" height="40" alt="" loading="lazy">Instagram <span>@iseref15</span></a></li>
-  <li><a href="https://www.tiktok.com/@iseref15" data-profile="TikTok" aria-haspopup="dialog"><img src="assets/profiller/tiktok.jpg" width="40" height="40" alt="" loading="lazy">TikTok <span>@iseref15</span></a></li>
-  <li><a href="https://www.youtube.com/@iseref" data-profile="YouTube" aria-haspopup="dialog"><img src="assets/profiller/youtube.jpg" width="40" height="40" alt="" loading="lazy">YouTube <span>@iseref</span></a></li>
-  <li><a href="https://github.com/iseref15" data-profile="GitHub" aria-haspopup="dialog"><img src="assets/profiller/github.jpg" width="40" height="40" alt="" loading="lazy">GitHub <span>@iseref15</span></a></li>
-</ul></div></section>
+<section class="contact section" id="iletisim" aria-labelledby="contact-title">
+  <div class="contact-intro">
+    <h2 id="contact-title" data-en="Contact">İletişim</h2>
+    <p data-en="Get in touch about collaborations, content production, or project ideas.">İş birliği, içerik üretimi veya proje önerileri için bana yazabilirsin.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-card contact-mail">
+      <h3 data-en="Email">E-posta</h3>
+      <p class="contact-email" id="contact-email">isbilirseref15@gmail.com</p>
+      <div class="contact-actions">
+        <a class="contact-send" href="mailto:isbilirseref15@gmail.com" data-en="Write an email">E-posta yaz</a>
+        <button type="button" class="contact-copy" id="contact-copy" data-en="Copy address" hidden>Adresi kopyala</button>
+      </div>
+      <p class="contact-status" id="contact-status" role="status"></p>
+    </div>
+    <div class="contact-card contact-social">
+      <h3 id="contact-social-title" data-en="Find me online">Sosyal profiller</h3>
+      <ul class="social-links" role="list" aria-labelledby="contact-social-title">
+        <li>
+          <a href="https://www.instagram.com/iseref15/" data-profile="Instagram" aria-haspopup="dialog">
+            <img src="assets/profiller/instagram.jpg" width="44" height="44" alt="" loading="lazy">
+            <span class="social-identity"><strong>Instagram</strong><span class="social-handle">@iseref15</span><span class="social-description" data-en="Basketball and sports">Basketbol ve spor</span></span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.tiktok.com/@iseref15" data-profile="TikTok" aria-haspopup="dialog">
+            <img src="assets/profiller/tiktok.jpg" width="44" height="44" alt="" loading="lazy">
+            <span class="social-identity"><strong>TikTok</strong><span class="social-handle">@iseref15</span><span class="social-description" data-en="Short videos">Kısa videolar</span></span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.youtube.com/@iseref" data-profile="YouTube" aria-haspopup="dialog">
+            <img src="assets/profiller/youtube.jpg" width="44" height="44" alt="" loading="lazy">
+            <span class="social-identity"><strong>YouTube</strong><span class="social-handle">@iseref</span><span class="social-description" data-en="Vlogs">Vloglar</span></span>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/iseref15" data-profile="GitHub" aria-haspopup="dialog">
+            <img src="assets/profiller/github.jpg" width="44" height="44" alt="" loading="lazy">
+            <span class="social-identity"><strong>GitHub</strong><span class="social-handle">@iseref15</span><span class="social-description" data-en="Project source code">Proje kaynak kodları</span></span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
 </main>
 <footer><a class="footer-brand" href="#baslangic">saha / stüdyo</a><span>© 2026 · Şeref İşbilir</span><a href="proje-notu.html" data-en="Project note &amp; process ↗">Proje notu &amp; süreç ↗</a><a href="#baslangic" data-en="Back to top ↑">Yukarı dön ↑</a></footer>
 <dialog id="project-dialog" aria-labelledby="dialog-title"><div class="dialog-inner"><button class="dialog-close" aria-label="Proje detayını kapat" data-en-aria-label="Close project details" data-en="Close ×">Kapat ×</button><p class="eyebrow" id="dialog-category"></p><h2 id="dialog-title"></h2><p id="dialog-description"></p><div class="dialog-detail" id="dialog-detail"><h3 data-en="About the experience">Deneyim hakkında</h3><p id="dialog-process"></p></div><div class="dialog-actions"><a id="dialog-work" class="pill dark-pill" target="_blank" rel="noopener"></a><a id="dialog-source" class="pill source-pill" target="_blank" rel="noopener" data-en="Source code on GitHub ↗" hidden>GitHub’da kaynak kodu ↗</a></div></div></dialog>
