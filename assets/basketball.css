@@ -148,8 +148,13 @@
   inset-block: 0;
   left: var(--shot-zone-start, 58%);
   right: calc(100% - var(--shot-zone-end, 76%));
-  border-inline: 2px solid #daefd5;
+  border-inline: 1px solid #daefd5;
   background: repeating-linear-gradient(135deg, #82b77f 0 3px, #508552 3px 5px);
+  transition: left 160ms ease-out, right 160ms ease-out;
+}
+
+.basketball-shot:is([data-charging], [data-shot]) .basketball-meter-zone {
+  transition: none;
 }
 
 .basketball-meter-marker {

@@ -10,8 +10,8 @@
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const flightDuration = 680;
   const sweepDuration = 950;
-  const targetStart = 58;
-  const targetEnd = 76;
+  const targetCenter = 67;
+  const minimumTargetHalfWidth = 3;
   const results = {
     made: ['Sayı!', 'Nice shot!'],
     missed: ['Kısa kaldı.', 'Short.'],
@@ -19,6 +19,7 @@
   };
   let baskets = 0;
   let attempts = 0;
+  let targetHalfWidth = 9;
   let lastShot = null;
   let aim = null;
   let power = 0;
@@ -26,7 +27,12 @@
   let inFlight = false;
 
   function onTarget(value) {
-    return value >= targetStart && value <= targetEnd;
+    return Math.abs(value - targetCenter) <= targetHalfWidth;
+  }
+
+  function renderTarget() {
+    meter.style.setProperty('--shot-zone-start', `${targetCenter - targetHalfWidth}%`);
+    meter.style.setProperty('--shot-zone-end', `${targetCenter + targetHalfWidth}%`);
   }
 
   function renderPower(value) {
@@ -87,12 +93,17 @@
     inFlight = false;
     delete game.dataset.shot;
     button.removeAttribute('aria-disabled');
+    if (result === 'made' && targetHalfWidth > minimumTargetHalfWidth) {
+      targetHalfWidth -= 1;
+      renderTarget();
+      renderPower(0);
+    }
     renderScore();
   }
 
   function shoot() {
     const releasedPower = powerAt(performance.now());
-    const result = onTarget(releasedPower) ? 'made' : releasedPower < targetStart ? 'missed' : 'long';
+    const result = onTarget(releasedPower) ? 'made' : releasedPower < targetCenter ? 'missed' : 'long';
     stopAim();
     renderPower(releasedPower);
     if (reducedMotion.matches) {
@@ -153,8 +164,7 @@
     renderScore();
   });
   game.style.setProperty('--basketball-flight', `${flightDuration}ms`);
-  meter.style.setProperty('--shot-zone-start', `${targetStart}%`);
-  meter.style.setProperty('--shot-zone-end', `${targetEnd}%`);
+  renderTarget();
   renderPower(0);
   renderScore();
   game.closest('.hero').classList.add('has-basketball-shot');
