@@ -4,7 +4,7 @@ const projects = [
     category: 'okul',
     type: '3B keşif oyunu',
     cover: 'kiyi-frekansi',
-    githubFolder: 'NMED3203/kiyi-frekansi-3d',
+    githubFolder: 'kiyi-frekansi',
     featured: true,
     description: 'Ferah Koy’un telsizi sustu. Box Bot’la adayı keşfet, bir rota kur ve sinyali fenere ulaştır.',
     process: 'Gelgit saatini değiştirdiğinde adanın geçişleri de değişir. Oyuncu rota seçimini suyun durumuna göre yeniden düşünür.'
@@ -244,7 +244,7 @@ const projects = [
     cover: 'dodge-the-blocks',
     course: 'NMED 3203 · Ödev 1',
     coverLabel: 'NMED 3203 · ÖDEV 1',
-    githubFolder: 'NMED3203/dodge-the-blocks-revize',
+    githubFolder: 'dodge-the-blocks',
     featured: true,
     description: 'Mavi kareyi hareket ettir, ödülleri topla ve düşen engellerden kaç. Hayatta kaldıkça tempo yükselir.',
     process: 'Normal ve hızlı modlar farklı başlangıç tempoları sunar. Revize sürümde kalkan, ekstra can ve yönü tersine çeviren etkiler gibi eşyalar vardır.'
@@ -254,7 +254,7 @@ const projects = [
     category: 'okul',
     type: 'Etkileşim deneyi',
     cover: 'give-and-grow',
-    githubFolder: 'NMED3203/give-and-grow',
+    githubFolder: 'give-and-grow',
     description: 'Su, ışık ve dinlenme seçimleriyle bir bitkiyi büyüt.',
     process: 'Bitki önceki seçimleri hatırlar. Bir bakım eylemini tekrarlamak bitkinin durumunu ve verdiği geri bildirimi değiştirir.'
   },
@@ -263,7 +263,7 @@ const projects = [
     category: 'okul',
     type: 'Zamansallık deneyi',
     cover: 'melting-point',
-    githubFolder: 'NMED3203/melting_point_freeform',
+    githubFolder: 'melting-point',
     description: 'Buz parçalarını üst üste koyup serbest biçimli bir heykel kur. Destekler eridikçe şekli değişir.',
     process: 'Geçmiş yerleşimlerin görünürlüğünü değiştirerek zamanın ve belleğin aynı heykeli nasıl farklı gösterdiğini deneyebilirsin.'
   },
@@ -272,7 +272,7 @@ const projects = [
     category: 'okul',
     type: 'Geri bildirim deneyi',
     cover: 'perfect-balance',
-    githubFolder: 'NMED3203/perfect_balance',
+    githubFolder: 'perfect-balance',
     description: 'Platformu eğerek topu dengede tutmaya çalış.',
     process: 'Deney modları aynı denge görevini farklı geri bildirimlerle sunar. Topun hareketine ne zaman müdahale edeceğine sen karar verirsin.'
   },
@@ -281,7 +281,7 @@ const projects = [
     category: 'okul',
     type: 'Kontrol deneyi',
     cover: 'inertial-valve',
-    githubFolder: 'NMED3203/inertial-valve',
+    githubFolder: 'inertial-valve',
     description: 'Düğmeyi basılı tutarak kabı doldur ve yeşil hedef çizgisinde durmaya çalış.',
     process: 'Dolumun zamanlaması, basit bir basma ve bırakma hareketini bir hassasiyet görevine dönüştürür.'
   }
