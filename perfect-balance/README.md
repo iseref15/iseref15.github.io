@@ -12,4 +12,4 @@ Sahnedeki denetimlerle platformu eğ. Mod düğmeleriyle gösterilen geri bildir
 
 Deney Şeref İşbilir’in ders çalışmasıdır.
 
-[Canlı proje](https://iseref15.github.io/perfect-balance/) · [Portföy ana sayfası](../)
+[Canlı proje](https://iseref15.github.io/perfect-balance/) · [Portfolyo ana sayfası](../)

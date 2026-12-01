@@ -1,8 +1,8 @@
 # Saha / Stüdyo — Şeref İşbilir
 
-[Canlı portföy](https://iseref15.github.io/) · [Proje notu](PROJECT-NOTE.md) · [Tasarım süreci](process/README.md)
+[Canlı portfolyo](https://iseref15.github.io/) · [Proje notu](PROJECT-NOTE.md) · [Tasarım süreci](process/README.md)
 
-Basketbol videolarımı, vloglarımı ve tasarladığım etkileşimli okul işlerini bir araya getiren kişisel portföy.
+Basketbol videolarımı, vloglarımı ve tasarladığım etkileşimli okul işlerini bir araya getiren kişisel portfolyo.
 
 ## Etkileşim vaadi
 
@@ -15,9 +15,9 @@ Açılışta iki başlangıç arasından seçim yapılır. Site seçime göre bi
 
 - [Interaction Atlas · Story & Interface](https://mertseven.com/ima/map.html#splide). [Splide](https://splidejs.com/) klavye ile kullanılabilen galeri ve seçilen karta geçiş için kullanıldı. [Swiper](https://swiperjs.com/) değerlendirildi. Basit galeriye gereken davranışları Splide’ın tek dosya halinde karşılaması tercih sebebiydi.
 - [Interaction Atlas · Motion & Time](https://mertseven.com/ima/map.html). [GSAP](https://gsap.com/) açılış, menü ve kaydırırken görünen bölüm başlıklarının geçişlerinde kullanıldı. Her iki kütüphanenin dağıtımı sitede yerel dosya olarak bulunur.
-- Mini basketbol etkileşimi portföy için CSS ve JavaScript ile geliştirildi. Şut düğmesine basılı tutulduğunda güç göstergesi ileri geri hareket eder. İşaretli aralıkta bırakılan şutlar potaya girer. İsabet ettikçe sonraki şut için hedef aralığı daralır.
+- Mini basketbol etkileşimi portfolyo için CSS ve JavaScript ile geliştirildi. Şut düğmesine basılı tutulduğunda güç göstergesi ileri geri hareket eder. İşaretli aralıkta bırakılan şutlar potaya girer. İsabet ettikçe sonraki şut için hedef aralığı daralır. 10 isabet sonunda iş birliği için %10 indirim kodu açılır.
 - Instrument Serif ve DM Sans, Google Fonts üzerinden yüklenir. [Instrument Serif](https://fonts.google.com/specimen/Instrument+Serif) · [DM Sans](https://fonts.google.com/specimen/DM+Sans)
-- Gezinme referansı [Navbar Gallery · Giga AI](https://www.navbar.gallery/navbar/giga-ai). Açılış fotoğrafı portföy için ImageGen ile üretildi. Proje kapakları ilgili uygulamalardan, video kapakları Şeref İşbilir’in özgün paylaşımlarından alındı. Video oynatıcıları Instagram, TikTok ve YouTube’a aittir.
+- Gezinme referansı [Navbar Gallery · Giga AI](https://www.navbar.gallery/navbar/giga-ai). Açılış fotoğrafı portfolyo için ImageGen ile üretildi. Proje kapakları ilgili uygulamalardan, video kapakları Şeref İşbilir’in özgün paylaşımlarından alındı. Video oynatıcıları Instagram, TikTok ve YouTube’a aittir.
 
 ## NMED 3203 projeleri
 

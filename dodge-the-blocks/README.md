@@ -12,4 +12,4 @@ Normal ya da hızlı modu seç. Kareyi yön tuşları veya ekrandaki düğmelerl
 
 Oyun Şeref İşbilir’in ders çalışmasıdır. İlk sürümün tasarım gerekçesi RATIONALE.md dosyasındadır.
 
-[Canlı proje](https://iseref15.github.io/dodge-the-blocks/) · [Portföy ana sayfası](../)
+[Canlı proje](https://iseref15.github.io/dodge-the-blocks/) · [Portfolyo ana sayfası](../)

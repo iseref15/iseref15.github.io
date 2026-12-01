@@ -12,4 +12,4 @@ Dökmek için ana düğmeyi basılı tut ya da boşluk tuşunu kullan. Hedefe ya
 
 Deney Şeref İşbilir’in ders çalışmasıdır.
 
-[Canlı proje](https://iseref15.github.io/inertial-valve/) · [Portföy ana sayfası](../)
+[Canlı proje](https://iseref15.github.io/inertial-valve/) · [Portfolyo ana sayfası](../)

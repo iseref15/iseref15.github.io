@@ -12,4 +12,4 @@ Bakım düğmelerinden birini seç ve bitkinin karşılığını izle. Aynı se�
 
 Deney Şeref İşbilir’in ders çalışmasıdır.
 
-[Canlı proje](https://iseref15.github.io/give-and-grow/) · [Portföy ana sayfası](../)
+[Canlı proje](https://iseref15.github.io/give-and-grow/) · [Portfolyo ana sayfası](../)

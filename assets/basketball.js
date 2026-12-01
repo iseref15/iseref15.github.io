@@ -6,12 +6,20 @@
   const meter = game.querySelector('#basketball-meter');
   const message = game.querySelector('#basketball-message');
   const score = game.querySelector('#basketball-score');
+  const goalCount = game.querySelector('#basketball-goal-count');
+  const reward = game.querySelector('#basketball-reward');
+  const rewardCode = game.querySelector('#basketball-reward-code');
+  const rewardEmail = game.querySelector('#basketball-reward-email');
+  const restart = game.querySelector('#basketball-restart');
   const { t } = window.portfolioI18n;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const flightDuration = 680;
   const sweepDuration = 950;
   const targetCenter = 67;
+  const initialTargetHalfWidth = 9;
   const minimumTargetHalfWidth = 3;
+  const basketGoal = 10;
+  const collaborationCode = 'SAHA10';
   const results = {
     made: ['Sayı!', 'Nice shot!'],
     missed: ['Kısa kaldı.', 'Short.'],
@@ -19,7 +27,7 @@
   };
   let baskets = 0;
   let attempts = 0;
-  let targetHalfWidth = 9;
+  let targetHalfWidth = initialTargetHalfWidth;
   let lastShot = null;
   let aim = null;
   let power = 0;
@@ -57,7 +65,7 @@
   }
 
   function startAim(input, id) {
-    if (aim || inFlight) return false;
+    if (aim || inFlight || (reward && baskets >= basketGoal)) return false;
     aim = { input, id, startedAt: performance.now() };
     game.dataset.charging = '';
     renderPower(0);
@@ -80,10 +88,30 @@
   }
 
   function renderScore() {
-    if (lastShot !== null) {
-      message.textContent = t(...results[lastShot]);
-    }
+    message.textContent = reward && baskets >= basketGoal
+      ? t('Oyun tamamlandı!', 'Game complete!')
+      : lastShot ? t(...results[lastShot]) : '';
     score.textContent = t(`${baskets}/${attempts} isabet`, `${baskets}/${attempts} made`);
+  }
+
+  function setRewardEmail() {
+    const contactLink = document.querySelector('.contact-send').getAttribute('href');
+    const subject = t(`İş birliği teklifi (${collaborationCode})`, `Collaboration inquiry (${collaborationCode})`);
+    const body = t(
+      `Merhaba Şeref,\n\nİş birliği teklifimde ${collaborationCode} indirim kodunu kullanmak istiyorum.\n\nProje hakkında:\n`,
+      `Hi Şeref,\n\nI would like to use discount code ${collaborationCode} for my collaboration inquiry.\n\nAbout the project:\n`
+    );
+    rewardEmail.href = `${contactLink}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
+
+  function unlockReward() {
+    const shotHadFocus = document.activeElement === button;
+    game.dataset.finished = '';
+    button.hidden = true;
+    rewardCode.textContent = collaborationCode;
+    setRewardEmail();
+    reward.hidden = false;
+    if (shotHadFocus) restart.focus({ preventScroll: true });
   }
 
   function finishShot(result) {
@@ -99,10 +127,12 @@
       renderPower(0);
     }
     renderScore();
+    if (reward && baskets === basketGoal) unlockReward();
   }
 
   function shoot() {
-    const releasedPower = powerAt(performance.now());
+    // Judge the marker that was visible when the player released the button.
+    const releasedPower = power;
     const result = onTarget(releasedPower) ? 'made' : releasedPower < targetCenter ? 'missed' : 'long';
     stopAim();
     renderPower(releasedPower);
@@ -162,8 +192,25 @@
   document.addEventListener('portfolio:languagechange', () => {
     renderPower(power);
     renderScore();
+    if (reward && !reward.hidden) setRewardEmail();
+  });
+  restart?.addEventListener('click', () => {
+    baskets = 0;
+    attempts = 0;
+    lastShot = null;
+    targetHalfWidth = initialTargetHalfWidth;
+    delete game.dataset.finished;
+    reward.hidden = true;
+    rewardCode.textContent = '';
+    rewardEmail.removeAttribute('href');
+    button.hidden = false;
+    renderTarget();
+    renderPower(0);
+    renderScore();
+    button.focus({ preventScroll: true });
   });
   game.style.setProperty('--basketball-flight', `${flightDuration}ms`);
+  if (goalCount) goalCount.textContent = String(basketGoal);
   renderTarget();
   renderPower(0);
   renderScore();

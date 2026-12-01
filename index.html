@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f2f0e8">
-  <meta name="description" content="Şeref İşbilir’in kişisel portföyü. Vloglar, kısa videolar ve etkileşimli okul projeleri." data-en-content="Şeref İşbilir’s portfolio. Vlogs, short videos, and interactive school projects.">
+  <meta name="description" content="Şeref İşbilir’in kişisel portfolyosu. Vloglar, kısa videolar ve etkileşimli okul projeleri." data-en-content="Şeref İşbilir’s portfolio. Vlogs, short videos, and interactive school projects.">
   <title>Şeref İşbilir — Saha / Stüdyo</title>
   <script src="assets/preferences.js"></script>
   <link rel="stylesheet" href="assets/splide-core.min.css">
   <link rel="stylesheet" href="assets/style.css?v=contact-1">
-  <link rel="stylesheet" href="assets/basketball.css?v=3">
+  <link rel="stylesheet" href="assets/basketball.css?v=4">
   <script src="assets/gsap.min.js" defer></script>
   <script src="assets/splide.min.js" defer></script>
   <script src="assets/project-data.js" defer></script>
-  <script src="assets/app.js?v=contact-1" defer></script>
-  <script src="assets/basketball.js?v=3" defer></script>
+  <script src="assets/app.js?v=review-1" defer></script>
+  <script src="assets/basketball.js?v=4" defer></script>
 </head>
 <body><a class="skip" href="#main" data-en="Skip to content">İçeriğe geç</a>
 <section class="hero" id="baslangic">
@@ -51,7 +51,7 @@
 </header>
 <nav id="mobile-nav" aria-label="Mobil menü" data-en-aria-label="Mobile navigation" hidden><a href="#vloglar" data-en="Vlogs ↗">Vloglar ↗</a><a href="#kisa-videolar" data-en="Short videos ↗">Kısa videolar ↗</a><a href="#okul-projeleri" data-en="School projects ↗">Okul projeleri ↗</a><a href="#hakkimda" data-en="About ↗">Hakkımda ↗</a><a href="#iletisim" data-en="Contact ↗">İletişim ↗</a></nav>
 <div class="hero-content">
-  <p class="eyebrow hero-intro"><span class="dot" aria-hidden="true"></span> <span data-en="PERSONAL PORTFOLIO">KİŞİSEL PORTFÖY</span></p>
+  <p class="eyebrow hero-intro"><span class="dot" aria-hidden="true"></span> <span data-en="PERSONAL PORTFOLIO">KİŞİSEL PORTFOLYO</span></p>
   <h1>Şeref İşbilir</h1>
   <p class="hero-description"><span data-en="I make vlogs and short videos.">Vloglar ve kısa videolar üretiyorum.</span><br class="desktop-break"> <span data-en="At school, I design games and interactive experiences.">Okulda oyunlar ve etkileşimli deneyimler tasarlıyorum.</span></p>
   <div class="hero-route" id="hero-route" hidden>
@@ -66,6 +66,12 @@
 </div>
 <div class="basketball-shot" id="basketball-shot" role="group" aria-labelledby="basketball-title" hidden>
   <p class="basketball-title" id="basketball-title" data-en="Mini basketball">Mini basketbol</p>
+  <p class="basketball-goal">
+    <strong id="basketball-goal-count">10</strong>
+    <span data-en="baskets unlock a">isabetle iş birliğinde</span>
+    <strong data-en="10%">%10</strong>
+    <span data-en="collaboration discount.">indirim kazan.</span>
+  </p>
   <div class="basketball-court" aria-hidden="true">
     <div class="basketball-board"></div>
     <div class="basketball-hoop"></div>
@@ -76,10 +82,20 @@
     <span class="basketball-meter-marker" aria-hidden="true"></span>
   </div>
   <p class="basketball-help" id="basketball-help" data-en="Release in green. The target narrows as you score.">Yeşilde bırak. İsabet ettikçe hedef daralır.</p>
-  <button type="button" class="basketball-button" id="basketball-button" aria-describedby="basketball-help" data-en="Hold to shoot">Şut için basılı tut</button>
+  <button type="button" class="basketball-button" id="basketball-button" aria-describedby="basketball-help basketball-input-help" data-en="Hold to shoot">Şut için basılı tut</button>
+  <span id="basketball-input-help" data-en="With voice controls, activate once to start the meter and again to shoot." hidden>Sesli komutla göstergeyi başlatmak için düğmeyi bir kez, şut atmak için bir kez daha etkinleştir.</span>
   <p class="basketball-status" role="status" aria-atomic="true">
     <span id="basketball-message"></span> <span class="basketball-score" id="basketball-score"></span>
   </p>
+  <div class="basketball-reward" id="basketball-reward" role="group" aria-labelledby="basketball-reward-title" hidden>
+    <p class="basketball-reward-title" id="basketball-reward-title" data-en="10% off a collaboration">İş birliğinde %10 indirim</p>
+    <code id="basketball-reward-code"></code>
+    <p class="basketball-reward-help" data-en="Use this code in your collaboration email.">İş birliği e-postanda bu kodu kullan.</p>
+    <div class="basketball-reward-actions">
+      <a class="basketball-reward-email" id="basketball-reward-email" data-en="Use in an email">E-postada kullan</a>
+      <button type="button" class="basketball-restart" id="basketball-restart" data-en="Play again">Tekrar oyna</button>
+    </div>
+  </div>
 </div>
 <nav class="hero-shortcuts" aria-label="Çalışmalara kısayollar" data-en-aria-label="Work shortcuts">
   <a href="#vloglar"><span data-en="Vlogs">Vloglar</span> <span aria-hidden="true">↓</span></a>

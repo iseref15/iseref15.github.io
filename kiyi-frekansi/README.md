@@ -12,4 +12,4 @@ Başlangıç düğmesiyle sahneye gir. Yön tuşları veya ekrandaki yön düğm
 
 Three.js MIT lisansıyla dağıtılır. Instrument Serif, DM Sans ve Three.js lisansları assets klasöründedir.
 
-[Canlı proje](https://iseref15.github.io/kiyi-frekansi/) · [Portföy ana sayfası](../)
+[Canlı proje](https://iseref15.github.io/kiyi-frekansi/) · [Portfolyo ana sayfası](../)

@@ -7,7 +7,7 @@
   inset-inline-start: 4.7%;
   bottom: clamp(111px, 23vh, 230px);
   display: grid;
-  grid-template: "title" "court" "meter" "help" "button" "status" / minmax(0, 1fr);
+  grid-template: "title" "goal" "court" "meter" "help" "button" "status" / minmax(0, 1fr);
   gap: 7px;
   width: clamp(164px, 17vw, 236px);
   padding: 14px;
@@ -27,6 +27,18 @@
   grid-area: title;
   font-size: 13px;
   font-weight: 650;
+}
+
+.basketball-goal {
+  grid-area: goal;
+  color: #e0e7dd;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.basketball-goal strong {
+  color: #f8daba;
+  font-weight: 700;
 }
 
 .basketball-court {
@@ -225,6 +237,85 @@
   white-space: nowrap;
 }
 
+.basketball-shot[data-finished] {
+  grid-template: "title" "status" "reward" / minmax(0, 1fr);
+}
+
+.basketball-shot[data-finished] :is(.basketball-goal, .basketball-court, .basketball-meter, .basketball-help) {
+  display: none;
+}
+
+.basketball-reward {
+  grid-area: reward;
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid #74917e;
+  border-radius: 9px;
+  background: var(--court-surface);
+}
+
+.basketball-reward-title {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.basketball-reward code {
+  justify-self: start;
+  padding: 5px 8px;
+  border: 1px dashed #eabe97;
+  border-radius: 5px;
+  color: #ffdfbf;
+  font: 700 1rem/1.2 ui-monospace, monospace;
+  letter-spacing: .04em;
+  user-select: all;
+}
+
+.basketball-reward-help {
+  color: #e0e7dd;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.basketball-reward-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.basketball-reward-actions > * {
+  display: inline-flex;
+  flex: 1 1 105px;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 0;
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.basketball-reward-email {
+  background: var(--shot-accent);
+  color: #223229;
+}
+
+.basketball-reward-email:hover {
+  background: #f2d3b5;
+}
+
+.basketball-restart {
+  border: 1px solid #a7b5a9;
+  background: transparent;
+}
+
+.basketball-restart:hover {
+  background: #395247;
+}
+
 .basketball-shot[data-shot="made"] .basketball-ball {
   animation: basketball-made var(--basketball-flight, 680ms) linear both;
 }
@@ -283,7 +374,8 @@
     position: relative;
     inset: auto;
     grid-template:
-      "court title"
+      "title title"
+      "goal goal"
       "court meter"
       "court help"
       "court button"

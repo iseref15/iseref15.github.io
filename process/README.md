@@ -18,10 +18,16 @@ Menü ve açılış kısayolları → Öne çıkan çalışmalar, Vloglar, Kısa
 
 Açılış seçimi → Seçime göre yanıt → Önerilen galeri kartı → Çalışmayı açma ya da ikinci yolu seçme. İkinci yol seçilirse yanıt önceki seçimle bağlantı kurar.
 
+Başlıktaki TR / EN ve açık / karanlık seçenekleri dil ve görünümü değiştirir. Seçimler tarayıcıda saklanır ve portfolyo ile proje notu arasında korunur.
+
+Mini basketbol masaüstünde açılışın solunda, mobilde tanıtımın altında yer alır. Şut düğmesine basılı tutunca güç göstergesi hareket eder. İşaretli aralıkta bırakılan şut isabet eder ve sonraki atışın hedef aralığı daralır. Sonuç ve skor yazıyla da gösterilir. Oyuncu 10 isabete ulaştığında iş birliği için %10 indirim kodunu görür.
+
+İletişim bölümünde e-posta yazma ve adresi kopyalama seçenekleri ayrı bir kartta yer alır. Sosyal profil kartları sayfa içinde önizleme açar ve ilgili platforma bağlantı verir.
+
 ## Görseller
 
 - [İlk yerleşim şeması](wireframe-ilk.svg). Tek filtreli içerik alanı ve etkileşim deneyi içeren ilk taslak.
-- [Güncel yerleşim şeması](wireframe.svg). Masaüstü ve mobilde iki açılış seçeneği, üç ayrı içerik sırası ve yerinde açılan önizlemeler.
+- [Güncel yerleşim şeması](wireframe.svg). İki açılış yolu, mini basketbol, dil ve görünüm seçenekleri, ayrı içerik sıraları ve iletişim kartlarının masaüstü ve mobil yerleşimi.
 - [Çalışan prototip · Masaüstü](masaustu-acilis.jpg). Ziyaretçinin seçebildiği iki başlangıç ve bölüm kısayolları.
 - [Çalışan prototip · Mobil](mobil-vloglar.jpg). Dokunarak ve oklarla gezilen yatay vlog ve kısa video sıraları.
 

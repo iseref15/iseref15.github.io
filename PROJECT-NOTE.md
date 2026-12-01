@@ -2,19 +2,17 @@
 
 ## Etkileşim vaadi
 
-Basketbol videoları çekerken ve oyun tasarlarken hep nereden başlayacağımı seçiyorum. Portföyde bu kararı ziyaretçiye verdim. Açılışta videolardan veya okul işlerinden başlamayı seçebiliyor. Seçime göre kısa bir yanıt geliyor ve galeride farklı bir çalışma öne çıkıyor. Öneriden devam etmek istemeyen biri, üstteki menüden veya kısayollardan doğrudan istediği bölüme gidebiliyor.
+Basketbol videoları çekerken ve oyun tasarlarken hep nereden başlayacağımı seçiyorum. Portfolyoda bu kararı ziyaretçiye verdim. Açılışta videolardan veya okul işlerinden başlamayı seçebiliyor. Seçime göre kısa bir yanıt geliyor ve galeride farklı bir çalışma öne çıkıyor. Öneriden devam etmek istemeyen biri, üstteki menüden veya kısayollardan doğrudan istediği bölüme gidebiliyor.
 
 ## İlkeler ve okumalar
 
-Wardrip-Fruin ve arkadaşları (2009), agency’yi kişinin yapmak istediği eylemlerle sistemin mümkün kıldığı eylemlerin örtüşmesi üzerinden açıklıyor. Bu yüzden iki seçeneği gündelik dille adlandırdım. Videoları seçmek gerçekten galeriyi bir vloga götürüyor ve okul işleri seçilince Kıyı Frekansı öne çıkıyor. Seçim, tıklanan düğmenin görünümünden fazlasını değiştiriyor. Makalenin oyun bağlamından farklı olarak portföyün sunduğu kontrol, iki başlangıçla sınırlı.
+Wardrip-Fruin ve arkadaşları (2009), agency’yi kişinin yapmak istediği eylemlerle sistemin mümkün kıldığı eylemlerin örtüşmesi üzerinden açıklıyor. Bu yüzden iki seçeneği gündelik dille adlandırdım. Videoları seçmek gerçekten galeriyi bir vloga götürüyor ve okul işleri seçilince Kıyı Frekansı öne çıkıyor. Seçim, tıklanan düğmenin görünümünden fazlasını değiştiriyor. Makalenin oyun bağlamından farklı olarak portfolyonun sunduğu kontrol, iki başlangıçla sınırlı.
 
 Rafaeli ve Sudweeks (1997), bir karşılığın önceki konuşma adımlarına bağlanmasını etkileşim düzeyiyle ilişkilendiriyor. İlk seçim tek başına bir öneri üretiyor. Ziyaretçi alanı değiştirirse yanıt önceki seçimle bağ kuruyor ve çekimden oyun tasarımına ya da tersine bir geçiş öneriyor. Böylece agency hangi çalışmanın öne çıkacağını belirliyor, reciprocity bu değişimin anlamını ziyaretçiye geri veriyor. Yanıtlar iki olası başlangıca göre yazılmış kısa metinlerden oluşuyor. Ziyaretçi bir rota seçse bile bütün işler ve iletişim aynı yerde kalıyor. Öneri bir başlangıç noktası sunuyor, galeride gezmeye ise ziyaretçi devam ediyor.
 
 ## Kütüphaneler ve kararlar
 
-Interaction Atlas’ın Story & Interface kümesinde Splide ve Swiper’ı karşılaştırdım. Splide’ı klavye gezinmesi, erişilebilir okları ve önerilen karta doğrudan geçişi için kullandım. Swiper’ın ek modüllerine bu galeri için ihtiyaç duymadım. GSAP açılışı, menüyü ve kaydırırken ekrana giren bölüm başlıklarını hareketlendiriyor. Uzun içerik sıraları dokunmatik ekran ve izleme dörtgeninde doğal kaydırmayı kullanıyor.
-
-Mini basketbolu bu portföy için tasarladım. Ziyaretçi şut düğmesine basılı tuttuğunda güç göstergesi ileri geri hareket ediyor. Düğmeyi işaretli aralıkta bırakırsa şut potaya giriyor. JavaScript bırakma anındaki gücü ölçüyor, skoru güncelliyor ve isabet ettikçe hedefi daraltıyor. CSS, isabet ve kaçan şutları farklı hareketlerle gösteriyor. Ziyaretçi fareyle, dokunarak veya klavyeyle oynayabiliyor.
+Interaction Atlas’ın Story & Interface kümesinde Splide ve Swiper’ı karşılaştırdım. Klavye gezinmesini, okları ve önerilen karta geçişi hazır sunduğu için Splide’ı seçtim. GSAP açılışı, menüyü ve kaydırırken bölüm başlıklarını hareketlendiriyor. İçerik sıralarında dokunmatik ekranın ve izleme dörtgeninin doğal kaydırmasını kullandım. Mini basketbolda ziyaretçi düğmeyi yeşil aralıkta bırakınca sayı oluyor. Hedefin daralması, bir isabetin sonraki şutu nasıl değiştirdiğini gösteriyor. 10 isabet sonunda iş birliği için %10 indirim kodu açılıyor.
 
 ## Testten öğrendiklerim
 

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1040" height="760" viewBox="0 0 1040 760" role="img" aria-labelledby="title description">
   <title id="title">Saha / Stüdyo güncel yerleşim şeması</title>
-  <desc id="description">Sol tarafta masaüstü, sağ tarafta mobil yerleşim. Açılış kısayollarını yatay kart sıraları, Hakkımda ve İletişim izler.</desc>
+  <desc id="description">Solda masaüstü, sağda mobil yerleşim. Başlıkta Türkçe ve İngilizce dili ile açık ve karanlık görünüm seçilir. Mini basketbol masaüstünde solda, mobilde tanıtımın altındadır. Yatay kart sıralarını Hakkımda, ayrı e-posta ve sosyal profil kartları izler.</desc>
   <style>
     text { fill: #24372e; font-family: Arial, sans-serif; font-size: 13px; }
     .title { font-family: Georgia, serif; font-size: 34px; }
@@ -8,6 +8,7 @@
     .label { font-weight: 700; }
     .muted { fill: #496057; }
     .light { fill: #fbf9ef; }
+    .small { font-size: 11px; }
     .page { fill: #fffdf7; stroke: #acb6ac; }
     .lane { fill: #edf0e7; stroke: #cbd2c7; }
     .tile { fill: #d9e0d5; stroke: #b7c3b7; }
@@ -22,10 +23,19 @@
   <g aria-label="Masaüstü yerleşimi">
     <rect class="page" x="46" y="146" width="620" height="554" rx="13"/>
     <text class="label" x="66" y="172">Şeref İşbilir</text>
-    <text class="muted" x="359" y="172">Çalışmalar · Hakkımda · İletişim</text>
+    <text class="muted" x="246" y="172">Çalışmalar · Hakkımda · İletişim</text>
+    <rect class="lane" x="490" y="156" width="57" height="23" rx="10"/>
+    <text class="label small" x="518.5" y="171" text-anchor="middle">TR / EN</text>
+    <rect class="lane" x="553" y="156" width="96" height="23" rx="10"/>
+    <text class="label small" x="601" y="171" text-anchor="middle">Açık / Karanlık</text>
 
     <rect x="61" y="187" width="590" height="127" rx="8" fill="#263b31"/>
-    <text class="light" x="80" y="220" opacity=".75">Saha görseli</text>
+    <text class="light small" x="80" y="208" opacity=".82">Saha görseli</text>
+    <rect x="80" y="216" width="195" height="60" rx="7" fill="#3b5346" stroke="#839786"/>
+    <text class="light label" x="91" y="236">Mini basketbol</text>
+    <text class="light small" x="91" y="253">Basılı tut · Hedefte bırak</text>
+    <rect x="91" y="261" width="168" height="4" rx="2" fill="#8a9e8e"/>
+    <rect x="192" y="260" width="23" height="6" rx="2" fill="#dcba91"/>
     <text class="light label" x="628" y="220" text-anchor="end" style="font-size:22px">Şeref İşbilir</text>
     <text class="light" x="628" y="242" text-anchor="end">Kısa tanıtım</text>
     <text class="light" x="628" y="263" text-anchor="end">Videolardan · Okul işlerinden</text>
@@ -65,22 +75,35 @@
     <rect class="lane" x="61" y="611" width="590" height="22" rx="6"/>
     <text class="label" x="76" y="627">Hakkımda</text>
     <rect class="line" x="310" y="621" width="233" height="4" rx="2"/>
-    <rect class="lane" x="61" y="640" width="590" height="22" rx="6"/>
-    <text class="label" x="76" y="656">İletişim</text>
-    <text class="muted" x="310" y="656">E-posta · Profil önizlemeleri</text>
-    <text class="muted" x="70" y="679">Telif · Proje notu ve süreç · Yukarı dön</text>
+    <rect class="lane" x="61" y="639" width="590" height="37" rx="6"/>
+    <text class="label" x="76" y="662">İletişim</text>
+    <rect class="tile" x="227" y="646" width="161" height="24" rx="4"/>
+    <text class="muted small" x="307.5" y="662" text-anchor="middle">E-posta · Yaz / Kopyala</text>
+    <rect class="tile" x="396" y="646" width="238" height="24" rx="4"/>
+    <text class="muted small" x="515" y="662" text-anchor="middle">Sosyal profiller · Önizlemeyi aç</text>
+    <text class="muted small" x="70" y="691">Telif · Proje notu ve süreç · Yukarı dön</text>
   </g>
 
   <g aria-label="Mobil yerleşim">
-    <rect class="page" x="719" y="146" width="275" height="554" rx="13"/>
+    <rect class="page" x="719" y="146" width="275" height="562" rx="13"/>
     <text class="label" x="737" y="171">Şeref İşbilir</text>
-    <text class="muted" x="938" y="171">Menü</text>
+    <rect class="lane" x="818" y="155" width="47" height="23" rx="10"/>
+    <text class="label small" x="841.5" y="170" text-anchor="middle">TR / EN</text>
+    <rect class="lane" x="870" y="155" width="70" height="23" rx="10"/>
+    <text class="label" x="905" y="170" text-anchor="middle" style="font-size:9px">Açık / Karanlık</text>
+    <text class="muted small" x="948" y="170">Menü</text>
 
     <rect x="734" y="187" width="245" height="127" rx="8" fill="#263b31"/>
-    <text class="light label" x="856.5" y="222" text-anchor="middle" style="font-size:19px">Şeref İşbilir</text>
-    <text class="light" x="856.5" y="244" text-anchor="middle">Kısa tanıtım</text>
-    <text class="light" x="856.5" y="264" text-anchor="middle">Videolardan · Okul işlerinden</text>
-    <text class="light" x="856.5" y="287" text-anchor="middle" style="font-size:11px">Vloglar · Kısa videolar · Okul projeleri</text>
+    <text class="light label" x="856.5" y="208" text-anchor="middle" style="font-size:19px">Şeref İşbilir</text>
+    <text class="light small" x="856.5" y="224" text-anchor="middle">Kısa tanıtım</text>
+    <text class="light small" x="856.5" y="239" text-anchor="middle">Videolardan · Okul işlerinden</text>
+    <text class="light small" x="856.5" y="253" text-anchor="middle">Önerilen çalışmayı gör ↗</text>
+    <rect x="746" y="260" width="221" height="28" rx="5" fill="#3b5346" stroke="#839786"/>
+    <text class="light label small" x="757" y="277">Mini basketbol</text>
+    <text class="light small" x="847" y="277">Hedefte bırak</text>
+    <rect x="924" y="273" width="31" height="4" rx="2" fill="#8a9e8e"/>
+    <rect x="941" y="272" width="7" height="6" rx="2" fill="#dcba91"/>
+    <text class="light small" x="856.5" y="304" text-anchor="middle">Vloglar · Kısa videolar · Okul projeleri</text>
 
     <rect class="lane" x="734" y="326" width="245" height="61" rx="7"/>
     <text class="label" x="746" y="348">Öne çıkan çalışmalar</text>
@@ -109,9 +132,14 @@
 
     <rect class="lane" x="734" y="611" width="245" height="23" rx="6"/>
     <text class="label" x="746" y="627">Hakkımda</text>
-    <rect class="lane" x="734" y="641" width="245" height="24" rx="6"/>
-    <text class="label" x="746" y="657">İletişim ve profiller</text>
-    <text class="muted" x="746" y="685">Telif · Proje notu · Yukarı dön</text>
+    <rect class="lane" x="734" y="639" width="245" height="49" rx="6"/>
+    <text class="label" x="746" y="652">İletişim</text>
+    <rect class="tile" x="746" y="656" width="221" height="14" rx="4"/>
+    <text class="muted small" x="856.5" y="667" text-anchor="middle">E-posta · Yaz / Kopyala</text>
+    <rect class="tile" x="746" y="671" width="221" height="14" rx="4"/>
+    <text class="muted small" x="856.5" y="682" text-anchor="middle">Sosyal profiller</text>
+    <text class="muted small" x="746" y="701">Telif · Proje notu · Yukarı dön</text>
   </g>
-  <text class="muted" x="46" y="732">Kartlar yana kaydırılır. Kısa videolar, proje ayrıntıları ve profiller sayfa içinde açılır.</text>
+  <text class="muted" x="46" y="724">Mini basketbolda isabet ettikçe hedef daralır. 10 isabet sonunda iş birliği indirim kodu açılır.</text>
+  <text class="muted" x="46" y="743">Kartlar yana kaydırılır. Kısa videolar, proje ayrıntıları ve profiller sayfa içinde açılır.</text>
 </svg>

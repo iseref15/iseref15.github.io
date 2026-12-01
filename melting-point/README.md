@@ -12,4 +12,4 @@ Sahnede parçaları yerleştir. Erimeyi ve geçmiş görünürlüğü denetimler
 
 Deney Şeref İşbilir’in ders çalışmasıdır. Kurulum ve test notları proje klasöründedir.
 
-[Canlı proje](https://iseref15.github.io/melting-point/) · [Portföy ana sayfası](../)
+[Canlı proje](https://iseref15.github.io/melting-point/) · [Portfolyo ana sayfası](../)

@@ -6,6 +6,10 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const animate = (targets, vars) => { if (window.gsap && !reduced) gsap.from(targets, vars); };
 const menu = $('#work-menu'), dropdown = $('#work-dropdown');
 const mobileToggle = $('#mobile-toggle'), mobileNav = $('#mobile-nav');
+const desktopNav = $('.header .nav'), desktopContact = $('.header .nav-contact');
+const mobileNavigation = matchMedia('(max-width: 700px)');
+let wasMobileNavigation = mobileNavigation.matches;
+let breakpointBlurredElement;
 function closeMenu(){ menu.setAttribute('aria-expanded', 'false'); dropdown.hidden = true; }
 function labelMobileToggle() {
   mobileToggle.setAttribute('aria-label', mobileNav.hidden
@@ -24,6 +28,23 @@ $('.drop-wrap').addEventListener('focusout', e => { if(!e.currentTarget.contains
 mobileToggle.addEventListener('click', () => setMobileMenu(mobileNav.hidden));
 $$('a', mobileNav).forEach(link => link.addEventListener('click', () => setMobileMenu(false)));
 $$('#work-dropdown a').forEach(link => link.addEventListener('click', closeMenu));
+document.addEventListener('focusout', event => {
+  // A browser can blur the outgoing menu before the media query fires its change event.
+  if (wasMobileNavigation !== mobileNavigation.matches) breakpointBlurredElement = event.target;
+});
+mobileNavigation.addEventListener('change', ({ matches }) => {
+  const focused = document.activeElement === document.body
+    ? breakpointBlurredElement
+    : document.activeElement;
+  const focusDisappears = focused && (matches
+    ? desktopNav.contains(focused) || desktopContact === focused
+    : mobileNav.contains(focused) || mobileToggle === focused);
+  wasMobileNavigation = matches;
+  breakpointBlurredElement = undefined;
+  closeMenu();
+  setMobileMenu(false);
+  if (focusDisappears) (matches ? mobileToggle : menu).focus({ preventScroll: true });
+});
 const categoryLabel = category => category === 'okul' ? translatePortfolioText('Okul', 'School') : 'Video';
 const githubPages = 'https://iseref15.github.io/';
 const githubSource = 'https://github.com/iseref15/iseref15.github.io/tree/main/';
@@ -285,6 +306,16 @@ const featuredRecommendation = $('#featured-recommendation');
 let activeRoute;
 let routeWasFollowUp = false;
 
+function recommendedSlideIndex() {
+  const route = introductionRoutes[activeRoute];
+  return featuredProjects.findIndex(project => project.title === route?.projectTitle);
+}
+
+function showRecommendedSlide() {
+  const slide = recommendedSlideIndex();
+  if (carousel && slide >= 0) carousel.go(slide);
+}
+
 function renderIntroduction() {
   if (!activeRoute) {
     routeLinkLabel.textContent = translatePortfolioText('Çalışmaları gör', 'Explore my work') + ' ';
@@ -293,7 +324,7 @@ function renderIntroduction() {
 
   const route = localizePortfolioContent(introductionRoutes[activeRoute]);
   routeAnswer.textContent = routeWasFollowUp ? route.followUp : route.firstReply;
-  const slide = featuredProjects.findIndex(project => project.title === route.projectTitle);
+  const slide = recommendedSlideIndex();
   const recommendation = slide >= 0 ? localizePortfolioContent(featuredProjects[slide]).title : route.projectTitle;
   featuredRecommendation.textContent = translatePortfolioText('Başlangıç önerim · ', 'Suggested starting point · ') + recommendation;
   featuredRecommendation.hidden = !carousel;
@@ -302,36 +333,48 @@ function renderIntroduction() {
   routeLinkLabel.textContent = (showFeatured
     ? translatePortfolioText('Önerilen çalışmayı gör', 'See the recommended work')
     : route.linkText) + ' ';
-  return slide;
 }
 
 function chooseIntroduction(routeKey) {
-  if (routeKey === activeRoute) return;
-
   // Agency selects the starting work. Reciprocity uses the previous choice in the reply.
-  routeWasFollowUp = Boolean(activeRoute);
-  activeRoute = routeKey;
-  routeButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.route === routeKey)));
-  const slide = renderIntroduction();
-  if (carousel && slide >= 0) carousel.go(slide);
+  if (routeKey !== activeRoute) {
+    routeWasFollowUp = Boolean(activeRoute);
+    activeRoute = routeKey;
+    routeButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.route === routeKey)));
+    renderIntroduction();
+  }
+  showRecommendedSlide();
 }
 
 $('#hero-route').hidden = false;
 for (const button of routeButtons) {
   button.addEventListener('click', () => chooseIntroduction(button.dataset.route));
 }
+routeLink.addEventListener('click', event => {
+  if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) showRecommendedSlide();
+});
 
 const projectDialog = $('#project-dialog');
+const dialogOpeners = new WeakMap();
 let activeProject;
-function showDialog(dialog) {
-  if (!dialog.open) dialog.showModal();
+function showDialog(dialog, opener) {
+  if (!dialog.open) {
+    dialogOpeners.set(dialog, opener);
+    dialog.showModal();
+  }
   document.body.classList.add('modal-open');
 }
 
 for (const dialog of $$('dialog')) {
   $('.dialog-close', dialog).addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => {
-    if (!$('dialog[open]')) document.body.classList.remove('modal-open');
+    if (dialog.open) return;
+    const opener = dialogOpeners.get(dialog);
+    dialogOpeners.delete(dialog);
+    if (!$('dialog[open]')) {
+      document.body.classList.remove('modal-open');
+      if (opener?.isConnected) opener.focus({ preventScroll: true });
+    }
   });
   dialog.addEventListener('click', event => {
     if (event.target !== dialog) return;
@@ -368,7 +411,7 @@ $$('[data-project]').forEach(button => {
   button.addEventListener('click', () => {
     activeProject = projects[Number(button.dataset.project)];
     renderProjectDialog(activeProject);
-    showDialog(projectDialog);
+    showDialog(projectDialog, button);
   });
 });
 const previewDialog = $('#preview-dialog');
@@ -380,14 +423,14 @@ const playerStatus = $('#player-status');
 let profileVideoTrigger;
 let activeVideo;
 
-function showPreview(mode) {
+function showPreview(mode, opener) {
   const isProfile = mode === 'profile';
   previewDialog.dataset.mode = mode;
-  previewDialog.setAttribute('aria-labelledby', isProfile ? 'profile-title' : 'video-preview-title');
+  previewDialog.setAttribute('aria-labelledby', isProfile ? 'profile-platform profile-title' : 'video-preview-title');
   profilePreview.hidden = !isProfile;
   videoPreview.hidden = isProfile;
   backToProfile.hidden = isProfile || !profileVideoTrigger;
-  showDialog(previewDialog);
+  showDialog(previewDialog, opener);
   $('.dialog-close', previewDialog).focus();
 }
 
@@ -455,7 +498,7 @@ for (const link of $$('[data-profile]')) {
     const outbound = $('#profile-link');
     outbound.href = link.href;
     labelProfileLink(platform);
-    showPreview('profile');
+    showPreview('profile', link);
   });
 }
 
@@ -508,7 +551,7 @@ document.addEventListener('click', event => {
     player.append(coverImage(video.thumbnail));
   }
   renderVideoPreview(video);
-  showPreview('video');
+  showPreview('video', trigger);
 });
 
 window.addEventListener('message', event => {
@@ -523,7 +566,7 @@ backToProfile.addEventListener('click', () => {
   player.replaceChildren();
   activeVideo = undefined;
   showPreview('profile');
-  profileVideoTrigger?.focus();
+  profileVideoTrigger?.focus({ preventScroll: true });
   profileVideoTrigger = undefined;
 });
 
