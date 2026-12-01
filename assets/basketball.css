@@ -1,0 +1,240 @@
+.basketball-shot {
+  --court-line: #f2f0e835;
+  --court-surface: #21382f;
+  --shot-accent: #eabe97;
+  position: absolute;
+  z-index: 2;
+  inset-inline-start: 4.7%;
+  bottom: clamp(111px, 23vh, 230px);
+  display: grid;
+  grid-template: "title" "court" "button" "status" / minmax(0, 1fr);
+  gap: 9px;
+  width: clamp(164px, 17vw, 236px);
+  padding: 14px;
+  border: 1px solid var(--court-line);
+  border-radius: 16px;
+  background: #13231fdc;
+  box-shadow: 0 8px 25px #080f0d45;
+  color: #f2f0e8;
+}
+
+:root[data-theme="dark"] .basketball-shot {
+  --court-surface: #1a2e26;
+  background: #101d19eb;
+}
+
+.basketball-title {
+  grid-area: title;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.basketball-court {
+  grid-area: court;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: clamp(86px, 7.3vw, 112px);
+  border: 1px solid var(--court-line);
+  border-radius: 9px;
+  background: radial-gradient(ellipse at 70% 22%, #f2f0e820, transparent 64%), var(--court-surface);
+}
+
+.basketball-court::before {
+  content: "";
+  position: absolute;
+  top: 74%;
+  left: -10%;
+  width: 120%;
+  border-top: 1px solid var(--court-line);
+  transform: rotate(-9deg);
+}
+
+.basketball-board {
+  position: absolute;
+  top: 13%;
+  left: 74%;
+  width: 26%;
+  height: 29%;
+  border: 1px solid #f2f0e885;
+  border-radius: 3px;
+  background: #f2f0e812;
+  transform: translateX(-50%);
+}
+
+.basketball-board::after {
+  content: "";
+  position: absolute;
+  inset: 40% 24% 12%;
+  border: 1px solid #f2f0e861;
+}
+
+.basketball-hoop {
+  position: absolute;
+  top: 40%;
+  left: 74%;
+  width: 22%;
+  height: 22%;
+  transform: translateX(-50%);
+}
+
+.basketball-hoop::before,
+.basketball-hoop::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+}
+
+.basketball-hoop::before {
+  inset-block: 4px 0;
+  clip-path: polygon(0 0, 100% 0, 75% 100%, 25% 100%);
+  background:
+    repeating-linear-gradient(60deg, transparent 0 4px, #f2f0e86b 4px 5px),
+    repeating-linear-gradient(-60deg, transparent 0 4px, #f2f0e86b 4px 5px);
+}
+
+.basketball-hoop::after {
+  top: 0;
+  height: 5px;
+  border: 1.5px solid #e8a06e;
+  border-radius: 50%;
+  background: #ae684852;
+}
+
+.basketball-ball {
+  position: absolute;
+  z-index: 1;
+  top: 70%;
+  left: 21%;
+  overflow: hidden;
+  width: clamp(15px, 1.6vw, 21px);
+  aspect-ratio: 1;
+  border: 1px solid #71452e;
+  border-radius: 50%;
+  background: radial-gradient(circle at 31% 22%, #f7c28b, #da9255 64%, #b97347);
+  box-shadow: 0 2px 8px #0e171496;
+  transform: translate(-50%, -50%) rotate(-18deg);
+}
+
+.basketball-ball::before,
+.basketball-ball::after {
+  content: "";
+  position: absolute;
+}
+
+.basketball-ball::before {
+  inset: -1px 29%;
+  border-inline: 1px solid #71452e;
+  border-radius: 50%;
+}
+
+.basketball-ball::after {
+  inset: 48% 0 auto;
+  border-top: 1px solid #71452e;
+}
+
+.basketball-button {
+  grid-area: button;
+  min-height: 38px;
+  padding: 6px 10px;
+  touch-action: manipulation;
+  border-radius: 7px;
+  background: var(--shot-accent);
+  color: #223229;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.basketball-button:hover {
+  background: #f2d3b5;
+}
+
+.basketball-button[aria-disabled="true"] {
+  cursor: default;
+}
+
+.basketball-status {
+  grid-area: status;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1px 7px;
+  min-height: 1.35em;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.basketball-score {
+  margin-inline-start: auto;
+  color: #d3dad3;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.basketball-shot[data-shot="made"] .basketball-ball {
+  animation: basketball-made var(--basketball-flight, 680ms) linear both;
+}
+
+.basketball-shot[data-shot="missed"] .basketball-ball {
+  animation: basketball-missed var(--basketball-flight, 680ms) linear both;
+}
+
+@keyframes basketball-made {
+  0% { left: 21%; top: 70%; }
+  22% { left: 39%; top: 28%; }
+  42% { left: 56%; top: 15%; }
+  69% { left: 74%; top: 43%; }
+  82% { left: 75%; top: 71%; opacity: 1; }
+  100% { left: 77%; top: 93%; opacity: 0; transform: translate(-50%, -50%) rotate(175deg); }
+}
+
+@keyframes basketball-missed {
+  0% { left: 21%; top: 70%; }
+  24% { left: 39%; top: 28%; }
+  43% { left: 54%; top: 17%; }
+  69% { left: 64%; top: 42%; }
+  79% { left: 58%; top: 34%; opacity: 1; }
+  100% { left: 50%; top: 93%; opacity: 0; transform: translate(-50%, -50%) rotate(140deg); }
+}
+
+@media (max-width: 700px) {
+  .hero.has-basketball-shot {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: max(680px, 92svh);
+    max-height: none;
+  }
+
+  .hero.has-basketball-shot .hero-content {
+    flex: 1 0 auto;
+    height: auto;
+    padding: clamp(28px, 8svh, 72px) 5% 22px;
+  }
+
+  .basketball-shot {
+    position: relative;
+    inset: auto;
+    grid-template: "court title" "court button" "court status" / 84px minmax(0, 1fr);
+    gap: 4px 10px;
+    width: min(260px, 90%);
+    margin-inline: auto;
+    padding: 9px;
+  }
+
+  .basketball-court {
+    height: 100%;
+    min-height: 76px;
+  }
+
+  .basketball-button {
+    min-height: 36px;
+  }
+
+  .hero.has-basketball-shot .hero-shortcuts {
+    position: relative;
+    inset: auto;
+    flex-wrap: wrap;
+    margin: 16px 5% 25px;
+  }
+}

@@ -12,7 +12,9 @@ Rafaeli ve Sudweeks (1997), bir karşılığın önceki konuşma adımlarına ba
 
 ## Kütüphaneler ve kararlar
 
-Interaction Atlas’ın Story & Interface kümesinde Splide ve Swiper’ı karşılaştırdım. Splide’ı klavye gezinmesi, erişilebilir okları ve önerilen karta doğrudan geçişi için kullandım. Swiper’ın ek modüllerine bu galeri için ihtiyaç duymadım. GSAP açılış ve menü geçişlerini yönetiyor. Uzun içerik sıralarında doğal kaydırmayı kullanmak, dokunmatik ekran ve izleme dörtgeni arasındaki farklara uyum sağlıyor.
+Interaction Atlas’ın Story & Interface kümesinde Splide ve Swiper’ı karşılaştırdım. Splide’ı klavye gezinmesi, erişilebilir okları ve önerilen karta doğrudan geçişi için kullandım. Swiper’ın ek modüllerine bu galeri için ihtiyaç duymadım. GSAP açılışı, menüyü ve kaydırırken ekrana giren bölüm başlıklarını hareketlendiriyor. Uzun içerik sıraları dokunmatik ekran ve izleme dörtgeninde doğal kaydırmayı kullanıyor.
+
+Mini basketbolu bu portföy için tasarladım. Her şutta top CSS animasyonuyla hareket ediyor. JavaScript, isabet sonucunu gösterip skoru güncelliyor. Ziyaretçi fareyle, dokunarak veya klavyeyle oynayabiliyor.
 
 ## Testten öğrendiklerim
 

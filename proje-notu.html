@@ -4,11 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f2f0e8">
-  <meta name="description" content="Şeref İşbilir’in kişisel portföyünün etkileşim vaadi, tasarım kararları ve yerleşim süreci.">
-  <title>Proje Notu — Şeref İşbilir</title>
+  <meta name="description" content="Şeref İşbilir’in kişisel portföyünün etkileşim vaadi, tasarım kararları ve yerleşim süreci." data-en-content="The interaction concept, design decisions, and layout process behind Şeref İşbilir’s personal portfolio.">
+  <title data-en="Project Note — Şeref İşbilir">Proje Notu — Şeref İşbilir</title>
+  <script src="assets/preferences.js"></script>
   <link rel="stylesheet" href="assets/style.css">
   <style>
     .note-page { max-width: 1100px; margin: 0 auto; padding: 44px 6% 0; }
+    .note-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; }
     .note-page a { text-decoration: underline; text-underline-offset: .24em; }
     .note-heading { padding: clamp(38px, 7vw, 76px) 0 34px; border-bottom: 1px solid var(--line); }
     .note-heading h1 { font-size: clamp(58px, 9vw, 112px); line-height: .98; margin: 14px 0 18px; }
@@ -37,101 +39,124 @@
       .note-shots .note-figure:last-child { max-width: 390px; }
     }
     @media print {
+      body { --ink: #23382f; --muted: #58665c; --line: #c9cec4; background: #fff; }
       .note-page { padding: 0; }
       .note-heading { padding-top: 20px; }
       .note-heading h1 { font-size: 58px; }
       .note-block { padding-block: 18px; }
       .note-block h2 { font-size: 32px; }
       .note-figure, .note-columns { break-inside: avoid; }
-      .note-page > a, .note-footer, .note-detail { display: none; }
+      .note-toolbar, .note-footer, .note-detail { display: none; }
     }
   </style>
 </head>
 <body>
   <main class="note-page" id="proje-notu">
-    <a href="index.html">← Portföye dön</a>
+    <div class="note-toolbar">
+      <a href="index.html" data-en="← Back to the portfolio">← Portföye dön</a>
+      <div class="site-preferences" hidden>
+        <div class="preference-control">
+          <div class="preference-options" role="group" aria-label="Dil" data-en-aria-label="Language">
+            <button type="button" lang="tr" data-language="tr" aria-label="Türkçe" aria-pressed="true">TR</button>
+            <button type="button" lang="en" data-language="en" aria-label="English" aria-pressed="false">EN</button>
+          </div>
+        </div>
+        <div class="preference-control">
+          <div class="preference-options" role="group" aria-label="Görünüm" data-en-aria-label="Appearance">
+            <button type="button" data-theme-choice="light" aria-label="Açık mod" data-en-aria-label="Light mode" title="Açık mod" data-en-title="Light mode" aria-pressed="true"><svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
+            <button type="button" data-theme-choice="dark" aria-label="Karanlık mod" data-en-aria-label="Dark mode" title="Karanlık mod" data-en-title="Dark mode" aria-pressed="false"><svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 15A9 9 0 0 1 9 3.2 9 9 0 1 0 20.8 15Z"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
     <header class="note-heading">
       <p class="eyebrow">Şeref İşbilir · Saha / Stüdyo</p>
-      <h1>Proje notu</h1>
-      <p>Basketbol içeriklerimi, vloglarımı ve okulda ürettiğim etkileşimli çalışmaları bir araya getiren kişisel portföy.</p>
+      <h1 data-en="Project note">Proje notu</h1>
+      <p data-en="A personal portfolio bringing together my basketball content, vlogs, and interactive school projects.">Basketbol içeriklerimi, vloglarımı ve okulda ürettiğim etkileşimli çalışmaları bir araya getiren kişisel portföy.</p>
     </header>
 
-    <article aria-label="Proje notu metni">
+    <article aria-label="Proje notu metni" data-en-aria-label="Project note text">
     <section class="note-block">
-      <h2>Etkileşim vaadi</h2>
-      <p>Basketbol videoları çekerken ve oyun tasarlarken hep nereden başlayacağımı seçiyorum. Portföyde bu kararı ziyaretçiye verdim. Açılışta videolardan veya okul işlerinden başlamayı seçebiliyor. Seçime göre kısa bir yanıt geliyor ve galeride farklı bir çalışma öne çıkıyor. Öneriden devam etmek istemeyen biri, üstteki menüden veya kısayollardan doğrudan istediği bölüme gidebiliyor.</p>
+      <h2 data-en="Interaction concept">Etkileşim vaadi</h2>
+      <p data-en="When I film basketball videos or design games, I always choose where to begin. In this portfolio, that decision belongs to the visitor. They can start with videos or school projects. Each choice prompts a short reply and highlights a different work in the gallery. Visitors can also use the navigation or shortcuts to go straight to any section.">Basketbol videoları çekerken ve oyun tasarlarken hep nereden başlayacağımı seçiyorum. Portföyde bu kararı ziyaretçiye verdim. Açılışta videolardan veya okul işlerinden başlamayı seçebiliyor. Seçime göre kısa bir yanıt geliyor ve galeride farklı bir çalışma öne çıkıyor. Öneriden devam etmek istemeyen biri, üstteki menüden veya kısayollardan doğrudan istediği bölüme gidebiliyor.</p>
     </section>
 
     <section class="note-block">
-      <h2>İlkeler ve okumalar</h2>
-      <p>Wardrip-Fruin ve arkadaşları (2009), agency’yi kişinin yapmak istediği eylemlerle sistemin mümkün kıldığı eylemlerin örtüşmesi üzerinden açıklıyor. Bu yüzden iki seçeneği gündelik dille adlandırdım. Videoları seçmek gerçekten galeriyi bir vloga götürüyor ve okul işleri seçilince Kıyı Frekansı öne çıkıyor. Seçim, tıklanan düğmenin görünümünden fazlasını değiştiriyor. Makalenin oyun bağlamından farklı olarak portföyün sunduğu kontrol, iki başlangıçla sınırlı.</p>
-      <p>Rafaeli ve Sudweeks (1997), bir karşılığın önceki konuşma adımlarına bağlanmasını etkileşim düzeyiyle ilişkilendiriyor. İlk seçim tek başına bir öneri üretiyor. Ziyaretçi alanı değiştirirse yanıt önceki seçimle bağ kuruyor ve çekimden oyun tasarımına ya da tersine bir geçiş öneriyor. Böylece agency hangi çalışmanın öne çıkacağını belirliyor, reciprocity bu değişimin anlamını ziyaretçiye geri veriyor. Yanıtlar iki olası başlangıca göre yazılmış kısa metinlerden oluşuyor. Ziyaretçi bir rota seçse bile bütün işler ve iletişim aynı yerde kalıyor. Öneri bir başlangıç noktası sunuyor, galeride gezmeye ise ziyaretçi devam ediyor.</p>
+      <h2 data-en="Principles and readings">İlkeler ve okumalar</h2>
+      <p data-en="Wardrip-Fruin and colleagues (2009) describe agency in terms of the overlap between what someone wants to do and what the system lets them do. I used everyday language for the two choices. Choosing videos takes the gallery to a vlog. Choosing school projects highlights Kıyı Frekansı. Each button changes both its appearance and what the gallery shows. In this portfolio, visitors exercise that control by choosing between two starting points.">Wardrip-Fruin ve arkadaşları (2009), agency’yi kişinin yapmak istediği eylemlerle sistemin mümkün kıldığı eylemlerin örtüşmesi üzerinden açıklıyor. Bu yüzden iki seçeneği gündelik dille adlandırdım. Videoları seçmek gerçekten galeriyi bir vloga götürüyor ve okul işleri seçilince Kıyı Frekansı öne çıkıyor. Seçim, tıklanan düğmenin görünümünden fazlasını değiştiriyor. Makalenin oyun bağlamından farklı olarak portföyün sunduğu kontrol, iki başlangıçla sınırlı.</p>
+      <p data-en="Rafaeli and Sudweeks (1997) relate the level of interactivity to how a response connects to earlier steps in a conversation. The first choice produces a recommendation on its own. If visitors switch paths, the reply refers to their earlier choice and suggests a transition from filming to game design or in the other direction. Agency determines which work is highlighted, and reciprocity gives that change meaning through the reply. I wrote short responses for the two possible starting points. Visitors can reach every project and the contact section from either path. The recommendation gives them a place to start before they continue exploring the gallery.">Rafaeli ve Sudweeks (1997), bir karşılığın önceki konuşma adımlarına bağlanmasını etkileşim düzeyiyle ilişkilendiriyor. İlk seçim tek başına bir öneri üretiyor. Ziyaretçi alanı değiştirirse yanıt önceki seçimle bağ kuruyor ve çekimden oyun tasarımına ya da tersine bir geçiş öneriyor. Böylece agency hangi çalışmanın öne çıkacağını belirliyor, reciprocity bu değişimin anlamını ziyaretçiye geri veriyor. Yanıtlar iki olası başlangıca göre yazılmış kısa metinlerden oluşuyor. Ziyaretçi bir rota seçse bile bütün işler ve iletişim aynı yerde kalıyor. Öneri bir başlangıç noktası sunuyor, galeride gezmeye ise ziyaretçi devam ediyor.</p>
     </section>
 
     <section class="note-block">
-      <h2>Kütüphaneler ve kararlar</h2>
-      <p>Interaction Atlas’ın Story &amp; Interface kümesinde Splide ve Swiper’ı karşılaştırdım. Splide’ı klavye gezinmesi, erişilebilir okları ve önerilen karta doğrudan geçişi için kullandım. Swiper’ın ek modüllerine bu galeri için ihtiyaç duymadım. GSAP açılış ve menü geçişlerini yönetiyor. Uzun içerik sıralarında doğal kaydırmayı kullanmak, dokunmatik ekran ve izleme dörtgeni arasındaki farklara uyum sağlıyor.</p>
+      <h2 data-en="Libraries and design decisions">Kütüphaneler ve kararlar</h2>
+      <p data-en="I compared Splide and Swiper in the Interaction Atlas’s Story &amp; Interface group. Splide’s core features covered what the gallery needed, including keyboard navigation, accessible arrows, and moving directly to a recommended card. GSAP animates the opening, the menu, and section headings as they enter view. The longer content rows use native scrolling on touchscreens and trackpads.">Interaction Atlas’ın Story &amp; Interface kümesinde Splide ve Swiper’ı karşılaştırdım. Splide’ı klavye gezinmesi, erişilebilir okları ve önerilen karta doğrudan geçişi için kullandım. Swiper’ın ek modüllerine bu galeri için ihtiyaç duymadım. GSAP açılışı, menüyü ve kaydırırken ekrana giren bölüm başlıklarını hareketlendiriyor. Uzun içerik sıraları dokunmatik ekran ve izleme dörtgeninde doğal kaydırmayı kullanıyor.</p>
+      <p data-en="I designed the mini basketball game for this portfolio. Each shot moves the ball along a CSS animation, returns a made or missed result, and updates the score with JavaScript. Visitors can play with a pointer, touch, or keyboard.">Mini basketbolu bu portföy için tasarladım. Her şutta top CSS animasyonuyla hareket ediyor. JavaScript, isabet sonucunu gösterip skoru güncelliyor. Ziyaretçi fareyle, dokunarak veya klavyeyle oynayabiliyor.</p>
+      <div class="note-links">
+        <a href="https://mertseven.com/ima/map.html#splide">Interaction Atlas · Splide ↗</a>
+        <a href="https://mertseven.com/ima/map.html">Interaction Atlas · GSAP ↗</a>
+        <a href="https://www.navbar.gallery/navbar/giga-ai" data-en="Navigation inspiration · Giga AI ↗">Menü referansı · Giga AI ↗</a>
+      </div>
     </section>
 
     <section class="note-block">
-      <h2>Testten öğrendiklerim</h2>
-      <p>Mobil tarayıcı kontrolünde başlık uzunlukları, kısa video kapaklarının üst kenarlarını farklı hizalara kaydırmıştı. Görseli ve başlığı taşıyan kartları üstten hizaladım. Sonraki kontrolde aynı sıradaki kapakların eşit noktadan başladığını doğruladım. Sıranın devam ettiğini göstermek için sonraki kartın bir kısmını görünür bıraktım. Sağ ve sol oklar ayrıca klavye ile çalışıyor.</p>
+      <h2 data-en="What I learned from testing">Testten öğrendiklerim</h2>
+      <p data-en="In mobile browser testing, different title lengths made the tops of the short-video covers uneven. I aligned cards by their top edges, then verified that covers in the same row started at the same height. I left part of the next card visible to show that the row continues. The left and right arrows are also accessible by keyboard.">Mobil tarayıcı kontrolünde başlık uzunlukları, kısa video kapaklarının üst kenarlarını farklı hizalara kaydırmıştı. Görseli ve başlığı taşıyan kartları üstten hizaladım. Sonraki kontrolde aynı sıradaki kapakların eşit noktadan başladığını doğruladım. Sıranın devam ettiğini göstermek için sonraki kartın bir kısmını görünür bıraktım. Sağ ve sol oklar ayrıca klavye ile çalışıyor.</p>
     </section>
 
-    <section class="note-block" aria-label="Kaynaklar">
-      <h2>Kaynaklar</h2>
+    <section class="note-block" aria-label="Kaynaklar" data-en-aria-label="References">
+      <h2 data-en="References">Kaynaklar</h2>
       <ul>
-        <li>Wardrip-Fruin, N., Mateas, M., Dow, S. ve Sali, S. (2009). <a href="https://dl.digra.org/index.php/dl/article/view/369">Agency Reconsidered</a>. Proceedings of DiGRA 2009. <a href="https://eis.ucsc.edu/papers/nwf-C7-digra09-agency.pdf">Tam metin</a>.</li>
-        <li>Rafaeli, S. ve Sudweeks, F. (1997). <a href="https://doi.org/10.1111/j.1083-6101.1997.tb00201.x">Networked Interactivity</a>. Journal of Computer-Mediated Communication, 2(4).</li>
+        <li><span data-en="Wardrip-Fruin, N., Mateas, M., Dow, S. and Sali, S. (2009).">Wardrip-Fruin, N., Mateas, M., Dow, S. ve Sali, S. (2009).</span> <a href="https://dl.digra.org/index.php/dl/article/view/369">Agency Reconsidered</a>. Proceedings of DiGRA 2009. <a href="https://eis.ucsc.edu/papers/nwf-C7-digra09-agency.pdf" data-en="Full text">Tam metin</a>.</li>
+        <li><span data-en="Rafaeli, S. and Sudweeks, F. (1997).">Rafaeli, S. ve Sudweeks, F. (1997).</span> <a href="https://doi.org/10.1111/j.1083-6101.1997.tb00201.x">Networked Interactivity</a>. Journal of Computer-Mediated Communication, 2(4).</li>
       </ul>
     </section>
     </article>
 
     <section class="note-block" id="surec" aria-labelledby="note-process">
-      <h2 id="note-process">Tasarım süreci</h2>
-      <p>İlk taslakta içerikler filtreli tek bir alandaydı. Sonraki sürümde vloglar, kısa videolar ve okul projeleri ayrı kaydırma sıralarına dönüştü. Açılışa bu bölümlerin kısayolları eklendi ve önizlemeler sayfa içine taşındı. Son sürümde ziyaretçi açılıştan bir başlangıç seçebiliyor.</p>
+      <h2 id="note-process" data-en="Design process">Tasarım süreci</h2>
+      <p data-en="The first draft put all the content in a single filterable gallery. In the next version, vlogs, short videos, and school projects each got their own scrollable row. I added shortcuts to those sections in the opening and moved previews into the page. In the final version, visitors can choose where to start from the opening section.">İlk taslakta içerikler filtreli tek bir alandaydı. Sonraki sürümde vloglar, kısa videolar ve okul projeleri ayrı kaydırma sıralarına dönüştü. Açılışa bu bölümlerin kısayolları eklendi ve önizlemeler sayfa içine taşındı. Son sürümde ziyaretçi açılıştan bir başlangıç seçebiliyor.</p>
       <figure class="note-figure">
-        <a href="process/wireframe.svg" aria-label="Güncel yerleşim şemasını tam boy aç"><img src="process/wireframe.svg" width="1040" height="760" alt="Son portföyün masaüstü ve mobil yerleşim şeması. Açılıştan sonra öne çıkan işler, vloglar, kısa videolar, okul projeleri, hakkımda, iletişim ve alt bilgi gelir."></a>
-        <figcaption>Güncel yerleşim şeması · Masaüstü ve mobil</figcaption>
+        <a href="process/wireframe.svg" aria-label="Güncel yerleşim şemasını tam boy aç" data-en-aria-label="Open the current wireframe at full size"><img src="process/wireframe.svg" width="1040" height="760" alt="Son portföyün masaüstü ve mobil yerleşim şeması. Açılıştan sonra öne çıkan işler, vloglar, kısa videolar, okul projeleri, hakkımda, iletişim ve alt bilgi gelir." data-en-alt="Desktop and mobile wireframes of the final portfolio. The opening is followed by featured work, vlogs, short videos, school projects, about, contact, and the footer."></a>
+        <figcaption data-en="Current wireframe · Desktop and mobile">Güncel yerleşim şeması · Masaüstü ve mobil</figcaption>
       </figure>
       <div class="note-links">
-        <a href="process/wireframe.svg" download>Güncel şemayı indir</a>
-        <a href="process/wireframe-ilk.svg" download>İlk taslağı indir</a>
-        <a href="https://github.com/iseref15/iseref15.github.io/tree/main/process">Keşif ve tasarım kayıtlarını aç ↗</a>
+        <a href="process/wireframe.svg" download data-en="Download the current wireframe">Güncel şemayı indir</a>
+        <a href="process/wireframe-ilk.svg" download data-en="Download the first draft">İlk taslağı indir</a>
+        <a href="https://github.com/iseref15/iseref15.github.io/tree/main/process" data-en="Open research and design records ↗">Keşif ve tasarım kayıtlarını aç ↗</a>
       </div>
       <details class="note-detail">
-        <summary>İlk taslağı gör</summary>
+        <summary data-en="View the first draft">İlk taslağı gör</summary>
         <figure class="note-figure">
-          <img src="process/wireframe-ilk.svg" alt="İlk portföy taslağı. Ortak proje filtresi ve etkileşim deneyi bölümü içerir." loading="lazy">
-          <figcaption>İlk yerleşim çalışması</figcaption>
+          <img src="process/wireframe-ilk.svg" alt="İlk portföy taslağı. Ortak proje filtresi ve etkileşim deneyi bölümü içerir." data-en-alt="First portfolio draft with a shared project filter and an interaction experiment section." loading="lazy">
+          <figcaption data-en="First layout study">İlk yerleşim çalışması</figcaption>
         </figure>
       </details>
       <div class="note-shots">
         <figure class="note-figure">
-          <a href="process/masaustu-acilis.jpg" aria-label="Masaüstü açılış görselini tam boy aç"><img src="process/masaustu-acilis.jpg" width="1280" height="720" alt="Masaüstünde loş basketbol sahası, Şeref İşbilir başlığı ve üç bölüm kısayolu." loading="lazy"></a>
-          <figcaption>Çalışan prototip · Masaüstü açılış</figcaption>
+          <a href="process/masaustu-acilis.jpg" aria-label="Masaüstü açılış görselini tam boy aç" data-en-aria-label="Open the desktop opening screenshot at full size"><img src="process/masaustu-acilis.jpg" width="1280" height="720" alt="Masaüstünde loş basketbol sahası, Şeref İşbilir başlığı ve üç bölüm kısayolu." data-en-alt="The desktop opening with a dim basketball court, the Şeref İşbilir heading, and three section shortcuts." loading="lazy"></a>
+          <figcaption data-en="Working prototype · Desktop opening">Çalışan prototip · Masaüstü açılış</figcaption>
         </figure>
         <figure class="note-figure">
-          <a href="process/mobil-vloglar.jpg" aria-label="Mobil vloglar görselini tam boy aç"><img src="process/mobil-vloglar.jpg" width="390" height="844" alt="Mobilde yatay kayan vlog ve kısa video sıraları, orijinal kapakları ve yön oklarıyla görünür." loading="lazy"></a>
-          <figcaption>Çalışan prototip · Mobil içerik sıraları</figcaption>
+          <a href="process/mobil-vloglar.jpg" aria-label="Mobil vloglar görselini tam boy aç" data-en-aria-label="Open the mobile vlogs screenshot at full size"><img src="process/mobil-vloglar.jpg" width="390" height="844" alt="Mobilde yatay kayan vlog ve kısa video sıraları, orijinal kapakları ve yön oklarıyla görünür." data-en-alt="Horizontally scrollable rows of vlogs and short videos on mobile, with their original covers and navigation arrows." loading="lazy"></a>
+          <figcaption data-en="Working prototype · Mobile content rows">Çalışan prototip · Mobil içerik sıraları</figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="note-block note-columns" aria-label="Teslim ve kaynaklar">
+    <section class="note-block note-columns" aria-label="Teslim ve kaynaklar" data-en-aria-label="Deliverables and credits">
       <div>
-        <h2>Okul çalışmaları</h2>
-        <p>Altı kod projesinin canlı demosuna ve GitHub kaynaklarına proje kartlarından ulaşılabilir. NMED 2201 çalışması Inner Space, Figma prototipine bağlanır.</p>
-        <p><a href="index.html#okul-projeleri">Okul projelerini aç ↗</a></p>
+        <h2 data-en="School projects">Okul çalışmaları</h2>
+        <p data-en="The project cards link to live demos and GitHub source code for six coding projects. Inner Space, the NMED 2201 project, links to its Figma prototype.">Altı kod projesinin canlı demosuna ve GitHub kaynaklarına proje kartlarından ulaşılabilir. NMED 2201 çalışması Inner Space, Figma prototipine bağlanır.</p>
+        <p><a href="index.html#okul-projeleri" data-en="Open school projects ↗">Okul projelerini aç ↗</a></p>
       </div>
       <div>
-        <h2>Üretim ve kaynaklar</h2>
-        <p>Okul kapakları proje ekran görüntülerinden, video kapakları özgün paylaşımlardan alındı. Kod, düzen ve testlerde Codex kullanıldı. Açılış görseli portföy için ImageGen ile üretildi.</p>
+        <h2 data-en="Production and credits">Üretim ve kaynaklar</h2>
+        <p data-en="The school project covers come from project screenshots, and the video covers come from the original posts. Codex supported the code, layout, and testing. The opening image was generated for the portfolio with ImageGen.">Okul kapakları proje ekran görüntülerinden, video kapakları özgün paylaşımlardan alındı. Kod, düzen ve testlerde Codex kullanıldı. Açılış görseli portföy için ImageGen ile üretildi.</p>
       </div>
     </section>
     <footer class="note-footer">
       <span>© 2026 · Şeref İşbilir</span>
-      <a href="index.html">Portföye dön ↑</a>
+      <a href="index.html" data-en="Back to the portfolio ↑">Portföye dön ↑</a>
     </footer>
   </main>
 </body>
